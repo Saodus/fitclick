@@ -4,8 +4,8 @@ import 'package:fitclick/pages/register_page.dart';
 import 'package:fitclick/pages/login_page.dart';
 import 'package:fitclick/pages/auth/user_page.dart';
 import 'package:fitclick/pages/auth/home_page.dart';
+import 'package:fitclick/pages/auth/auth_checker_page.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_auth_ui/supabase_auth_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -23,7 +23,6 @@ final supabase = Supabase.instance.client;
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -68,7 +67,7 @@ class MyApp extends StatelessWidget {
     switch (settings.name) {
       case "/":
         return MaterialPageRoute(
-          builder: (context) => AuthChecker(),
+          builder: (context) => AuthCheckerPage(),
         );
       case "/home":
         return MaterialPageRoute(
@@ -88,64 +87,8 @@ class MyApp extends StatelessWidget {
         );
       default:
         return MaterialPageRoute(
-          builder: (context) => AuthChecker()
+          builder: (context) => AuthCheckerPage()
         );
     }
-  }
-}
-
-class AuthChecker extends StatefulWidget {
-  @override
-  _AuthCheckerState createState() => _AuthCheckerState();
-}
-
-class _AuthCheckerState extends State<AuthChecker> {
-  bool _isLoading = true;
-  bool _isAuthenticated = false;
-  late final StreamSubscription<AuthState> _authSubscription;
-  @override
-  void initState(){
-    super.initState();
-    _checkAuthStatus();
-
-    _authSubscription = supabase.auth.onAuthStateChange.listen((event) {
-      _checkAuthStatus();
-    });
-  }
-
-  Future<void> _checkAuthStatus() async {
-    try {
-      final session = supabase.auth.currentSession;
-      setState(() {
-        _isAuthenticated = session != null;
-      });
-    } catch (e) {
-      print('Error checking auth status: $e');
-      setState(() {
-        _isAuthenticated = false;
-      });
-    } finally {
-      setState(() {
-        _isLoading = false;
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _authSubscription.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (_isLoading) {
-      return Scaffold(
-        body: Center(
-          child: CircularProgressIndicator(),
-        ),
-      );
-    }
-    return _isAuthenticated ? UserPage() : LoginPage();
   }
 }

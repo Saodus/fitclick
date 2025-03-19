@@ -1,28 +1,59 @@
 import 'package:flutter/material.dart';
-import '../../main.dart';
+import 'package:fitclick/views/user_view.dart';
+import 'package:fitclick/controllers/auth_controller.dart';
+import 'package:fitclick/models/user_model.dart';
+import 'package:fitclick/main.dart';
 
-class UserPage extends StatelessWidget {
+class UserPage extends StatefulWidget {
+  const UserPage({super.key});
 
-  UserPage({super.key});
+  @override
+  State<UserPage> createState() => _UserPageState();
+}
+
+class _UserPageState extends State<UserPage> {
+  late final AuthController _authController;
+  UserModel? _user;
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _authController = AuthController(supabase: supabase);
+    _loadUserData();
+  }
+
+  Future<void> _loadUserData() async {
+    try {
+      final user = await _authController.getCurrentUser();
+      setState(() {
+        _user = user;
+        _isLoading = false;
+      });
+    } catch (e) {
+      print('Error loading user data: $e');
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('User')),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('User email: ${supabase.auth.currentUser!.email}'),
-            ElevatedButton(
-              onPressed: () async {
-                await supabase.auth.signOut();
-              },
-              child: Text('Logout'),
-            ),
-          ],
+    if (_isLoading) {
+      return Scaffold(
+        body: Center(
+          child: CircularProgressIndicator(),
         ),
-      ),
+      );
+    }
+
+    return UserView(
+      user: _user,
+      authController: _authController,
+      onSignOut: () {
+        Navigator.of(context).pushReplacementNamed('/login');
+      },
     );
   }
 }
