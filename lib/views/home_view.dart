@@ -46,18 +46,9 @@ class HomeView extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(horizontal: 32, vertical: 16),
                 ),
-                child: Text('My Workouts', style: TextStyle(fontSize: 16)),
+                child: Text('Select exercise', style: TextStyle(fontSize: 16)),
               ),
               SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: () {
-                  // Add start workout functionality here
-                },
-                style: ElevatedButton.styleFrom(
-                  padding: EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-                ),
-                child: Text('Start Workout', style: TextStyle(fontSize: 16)),
-              ),
             ],
           ),
         ),
