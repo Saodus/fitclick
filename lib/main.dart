@@ -4,6 +4,7 @@ import 'package:fitclick/pages/register_page.dart';
 import 'package:fitclick/pages/login_page.dart';
 import 'package:fitclick/pages/auth/user_page.dart';
 import 'package:fitclick/pages/auth/home_page.dart';
+import 'package:fitclick/pages/auth/abs_page.dart';
 import 'package:fitclick/pages/auth/auth_checker_page.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -45,6 +46,7 @@ class MyApp extends StatelessWidget {
     final protectedRoutes = [
       "/home",
       "/user",
+      "/abs",
     ];
 
     final needNoAuth = [
@@ -84,6 +86,10 @@ class MyApp extends StatelessWidget {
       case "/register":
         return MaterialPageRoute(
           builder: (context) => RegistrationPage(),
+        );
+      case "/abs":
+        return MaterialPageRoute(
+          builder: (context) => AbsPage(),
         );
       default:
         return MaterialPageRoute(

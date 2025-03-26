@@ -16,8 +16,8 @@ class HomePage extends StatelessWidget {
         Navigator.of(context).pushNamed('/user');
       },
       onWorkoutsPressed: () {
-        Navigator.of(context).pushNamed('/workouts');
-      },
+        Navigator.of(context).pushNamed('/abs');
+      }
     );
   }
 }
