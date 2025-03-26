@@ -11,13 +11,7 @@ class HomePage extends StatelessWidget {
     final authController = AuthController(supabase: supabase);
 
     return HomeView(
-      authController: authController,
-      onUserProfilePressed: () {
-        Navigator.of(context).pushNamed('/user');
-      },
-      onWorkoutsPressed: () {
-        Navigator.of(context).pushNamed('/workouts');
-      },
+      authController: authController
     );
   }
 }

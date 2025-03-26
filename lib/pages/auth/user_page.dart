@@ -3,6 +3,7 @@ import 'package:fitclick/views/user_view.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:fitclick/models/user_model.dart';
 import 'package:fitclick/main.dart';
+import 'package:fitclick/pages/login_page.dart';
 
 class UserPage extends StatefulWidget {
   const UserPage({super.key});
@@ -26,15 +27,19 @@ class _UserPageState extends State<UserPage> {
   Future<void> _loadUserData() async {
     try {
       final user = await _authController.getCurrentUser();
-      setState(() {
-        _user = user;
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _user = user;
+          _isLoading = false;
+        });
+      }
     } catch (e) {
       print('Error loading user data: $e');
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
@@ -52,7 +57,10 @@ class _UserPageState extends State<UserPage> {
       user: _user,
       authController: _authController,
       onSignOut: () {
-        Navigator.of(context).pushReplacementNamed('/login');
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => LoginPage()),
+          (route) => false,
+        );
       },
     );
   }
