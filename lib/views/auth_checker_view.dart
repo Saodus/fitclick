@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:fitclick/pages/login_page.dart';
-import 'package:fitclick/pages/auth/user_page.dart';
+import 'package:fitclick/pages/auth/home_page.dart';
 
 class AuthCheckerView extends StatefulWidget {
   final AuthController authController;
@@ -23,28 +23,40 @@ class _AuthCheckerViewState extends State<AuthCheckerView> {
   late final StreamSubscription<AuthState> _authSubscription;
   
   @override
-  void initState(){
+  void initState() {
     super.initState();
     _checkAuthStatus();
 
-    _authSubscription = widget.authController.onAuthStateChange.listen((event) {
-      _checkAuthStatus();
+    // Add a small delay before subscribing to auth changes to prevent race conditions
+    Future.delayed(Duration(milliseconds: 100), () {
+      if (!mounted) return;
+      _authSubscription = widget.authController.onAuthStateChange.listen((event) {
+        if (!mounted) return;
+        setState(() {
+          _isAuthenticated = event.session != null;
+          _isLoading = false;
+        });
+      });
     });
   }
 
   Future<void> _checkAuthStatus() async {
+    if (!mounted) return;
+    
     try {
       final isAuth = await widget.authController.isAuthenticated();
+      if (!mounted) return;
+      
       setState(() {
         _isAuthenticated = isAuth;
+        _isLoading = false;
       });
     } catch (e) {
       print('Error checking auth status: $e');
+      if (!mounted) return;
+      
       setState(() {
         _isAuthenticated = false;
-      });
-    } finally {
-      setState(() {
         _isLoading = false;
       });
     }
@@ -59,12 +71,16 @@ class _AuthCheckerViewState extends State<AuthCheckerView> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return Scaffold(
+      return const Scaffold(
         body: Center(
           child: CircularProgressIndicator(),
         ),
       );
     }
-    return _isAuthenticated ? UserPage() : LoginPage();
+
+    return AnimatedSwitcher(
+      duration: Duration(milliseconds: 300),
+      child: _isAuthenticated ? HomePage() : LoginPage(),
+    );
   }
 }
