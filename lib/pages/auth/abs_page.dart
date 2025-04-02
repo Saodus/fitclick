@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
 import 'package:fitclick/controllers/camera_controller.dart';
@@ -38,7 +40,7 @@ class _AbsPageState extends State<AbsPage> {
 Future<void> _initializeCamera() async {
   final cameraPermissionStatus = await Permission.camera.request();
 
-  if (!cameraPermissionStatus.isGranted) {
+  if (!cameraPermissionStatus.isGranted && Platform.isAndroid) {
     print('Permission caméra refusée');
     return;
   }
