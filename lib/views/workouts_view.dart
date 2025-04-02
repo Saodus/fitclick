@@ -1,3 +1,4 @@
+import 'package:fitclick/pages/auth/abs_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fitclick/models/workout_model.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
@@ -36,40 +37,49 @@ class _WorkoutsViewState extends State<WorkoutsView> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            Card(
-              elevation: 50,
-              shadowColor: Colors.black,
-              color: Colors.white,
-              child: SizedBox(
-                width: double.infinity,
-                height: cardHeight,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16.0,
-                    vertical: 8.0,
+            InkWell(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => AbsPage(),
                   ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        flex: 2,
-                        child: Image.asset(
-                          'assets/images/abdominal_crunches.png',
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        flex: 3,
-                        child: Text(
-                          'Abdominal Crunches',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w500,
+                );
+              },
+              child: Card(
+                elevation: 50,
+                shadowColor: Colors.black,
+                color: Colors.white,
+                child: SizedBox(
+                  width: double.infinity,
+                  height: cardHeight,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16.0,
+                      vertical: 8.0,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: Image.asset(
+                            'assets/images/abdominal_crunches.png',
+                            fit: BoxFit.contain,
                           ),
-                          textAlign: TextAlign.left,
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 16),
+                        Expanded(
+                          flex: 3,
+                          child: Text(
+                            'Abdominal Crunches',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            textAlign: TextAlign.left,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
