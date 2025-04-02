@@ -3,6 +3,7 @@ import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:fitclick/views/user_view.dart';
 import 'package:fitclick/views/workouts_view.dart';
+import 'package:fitclick/views/stats_view.dart';
 import 'package:fitclick/models/user_model.dart';
 import 'package:fitclick/pages/login_page.dart';
 
@@ -75,6 +76,7 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
     return [
       _buildHomeScreen(),
       WorkoutsView(authController: widget.authController),
+      StatsView(authController: widget.authController),
       UserView(
         authController: widget.authController, 
         user: currentUser, 
@@ -116,6 +118,13 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
         inactiveColorPrimary: Colors.grey,
       ),
       PersistentBottomNavBarItem(
+      icon: Icon(Icons.bar_chart),
+      title: "Stats",
+      activeColorPrimary: Colors.blue,
+      inactiveColorPrimary: Colors.grey,
+      ),
+      
+      PersistentBottomNavBarItem(
         icon: Icon(Icons.person),
         title: "Profile",
         activeColorPrimary: Colors.blue,
@@ -131,7 +140,7 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
         actions: [
           IconButton(
             icon: Icon(Icons.person),
-            onPressed: () => _controller.jumpToTab(2),
+            onPressed: () => _controller.jumpToTab(3),
           ),
         ],
       ),
