@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
 import 'package:fitclick/controllers/camera_controller.dart';
 import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class AbsPage extends StatefulWidget {
   const AbsPage({super.key});
@@ -34,34 +35,46 @@ class _AbsPageState extends State<AbsPage> {
     super.dispose();
   }
 
-  Future<void> _initializeCamera() async {
-    try {
-      cameras = await availableCameras();
-      
-      if (cameras.isEmpty) {
-        setState(() {
-          _isLoading = false;
-        });
-        return;
-      }
+Future<void> _initializeCamera() async {
+  final cameraPermissionStatus = await Permission.camera.request();
 
-      firstCamera = cameras[1];
-
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    } catch (e) {
-      print('Erreur lors de l\'initialisation de la caméra: $e');
-    }
+  if (!cameraPermissionStatus.isGranted) {
+    print('Permission caméra refusée');
+    return;
   }
+
+  try {
+    cameras = await availableCameras();
+
+    if (cameras.isEmpty) {
+      setState(() {
+        _isLoading = false;
+      });
+      return;
+    }
+
+    // Trouve la caméra frontale
+    firstCamera = cameras.firstWhere(
+      (camera) => camera.lensDirection == CameraLensDirection.front,
+      orElse: () => cameras.first, 
+    );
+
+    if (mounted) {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  } catch (e) {
+    print('Erreur lors de l\'initialisation de la caméra: $e');
+  }
+}
   
   void processImage(InputImage inputImage) async {
     // _isProcessing is used to prevent multiple calls to processImage that cause a crash
     if (_isLoading || _isProcessing) return;
     _isProcessing = true;
     try {
+      // Make sure the input image has proper format
       final faces = await faceDetector.processImage(inputImage);
       if (mounted) {
         if (faces.isNotEmpty) {
@@ -77,6 +90,7 @@ class _AbsPageState extends State<AbsPage> {
       }
     } catch (e) {
       print('Erreur lors du traitement de l\'image: $e');
+      // Don't set isFaceDetected to false on errors to avoid counting the same face multiple times
     } finally {
       _isProcessing = false;
     }

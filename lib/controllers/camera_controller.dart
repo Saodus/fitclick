@@ -2,6 +2,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mlkit_commons/google_mlkit_commons.dart';
+import 'dart:io';
 
 class CameraControllerWidget extends StatefulWidget {
   final CameraDescription camera;
@@ -22,45 +23,77 @@ class _CameraControllerState extends State<CameraControllerWidget> {
     super.initState();
     _controller = CameraController(
       widget.camera,
-      ResolutionPreset.high,
+      ResolutionPreset.medium, // Using medium resolution might help with compatibility
       enableAudio: false,
-      imageFormatGroup: ImageFormatGroup.yuv420,
+      imageFormatGroup: Platform.isAndroid 
+          ? ImageFormatGroup.nv21  // Use NV21 format for Android
+          : ImageFormatGroup.bgra8888, // Use BGRA format for iOS
     );
     _initializeControllerFuture = _controller.initialize().then((_) {
       if (!mounted) return;
         _controller.startImageStream((image) {
-        // To convert the CameraImage to InputImage, we looked at https://github.com/flutter-ml/google_ml_kit_flutter/blob/master/packages/example/lib/vision_detector_views/camera_view.dart
-        // and used ChatGPT
-        
-        // Combine all the plane bytes into one list
-        final WriteBuffer allBytes = WriteBuffer();
-        for (final plane in image.planes) {
-          allBytes.putUint8List(plane.bytes);
-        }
-        final bytes = allBytes.done().buffer.asUint8List();
-
-        // Get the image size
-        final Size imageSize = Size(image.width.toDouble(), image.height.toDouble());
-
-        // Define the image rotation
-        final InputImageRotation imageRotation = InputImageRotation.rotation0deg;
-
-        // Determine the image format
-        final InputImageFormat imageFormat = InputImageFormat.yuv420;
-
-        // Create the InputImage
-        final inputImage = InputImage.fromBytes(
-          bytes: bytes,
-          metadata: InputImageMetadata(
-            size: imageSize,
-            rotation: imageRotation,
-            format: imageFormat,
-            bytesPerRow: image.planes[0].bytesPerRow,
-          ),
-        );
-        widget.onImage(inputImage);
-      });
+          _processImageStream(image);
+        });
     });
+  }
+
+  void _processImageStream(CameraImage image) {
+    try {
+      final inputImage = _convertCameraImageToInputImage(image);
+      if (inputImage != null) {
+        widget.onImage(inputImage);
+      }
+    } catch (e) {
+      print('Error converting image: $e');
+    }
+  }
+
+  InputImage? _convertCameraImageToInputImage(CameraImage cameraImage) {
+    final rotation = InputImageRotationValue.fromRawValue(widget.camera.sensorOrientation);
+    if (rotation == null) return null;
+    
+    // Handle Android YUV format
+    if (Platform.isAndroid) {
+      final format = InputImageFormatValue.fromRawValue(cameraImage.format.raw);
+      if (format == null || 
+         (format != InputImageFormat.nv21 && 
+          format != InputImageFormat.yuv420)) return null;
+          
+      final bytes = _concatenatePlanes(cameraImage.planes);
+      final width = cameraImage.width;
+      final height = cameraImage.height;
+          
+      final metadata = InputImageMetadata(
+        size: Size(width.toDouble(), height.toDouble()),
+        rotation: rotation,
+        format: format,
+        bytesPerRow: cameraImage.planes[0].bytesPerRow,
+      );
+      
+      return InputImage.fromBytes(bytes: bytes, metadata: metadata);
+    } 
+    // Handle iOS BGRA format
+    else if (Platform.isIOS) {
+      return InputImage.fromBytes(
+        bytes: cameraImage.planes[0].bytes,
+        metadata: InputImageMetadata(
+          size: Size(cameraImage.width.toDouble(), cameraImage.height.toDouble()),
+          rotation: rotation,
+          format: InputImageFormat.bgra8888,
+          bytesPerRow: cameraImage.planes[0].bytesPerRow,
+        ),
+      );
+    }
+    
+    return null;
+  }
+
+  Uint8List _concatenatePlanes(List<Plane> planes) {
+    final allBytes = WriteBuffer();
+    for (final plane in planes) {
+      allBytes.putUint8List(plane.bytes);
+    }
+    return allBytes.done().buffer.asUint8List();
   }
 
   @override
@@ -68,6 +101,7 @@ class _CameraControllerState extends State<CameraControllerWidget> {
     _controller.stopImageStream().then((_) {
       _controller.dispose();
     }).catchError((e) {
+      print('Error stopping image stream: $e');
       _controller.dispose();
     });
     super.dispose();
