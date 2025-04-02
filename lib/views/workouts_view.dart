@@ -5,10 +5,7 @@ import 'package:fitclick/controllers/auth_controller.dart';
 class WorkoutsView extends StatefulWidget {
   final AuthController authController;
 
-  const WorkoutsView({
-    super.key,
-    required this.authController,
-  });
+  const WorkoutsView({super.key, required this.authController});
 
   @override
   _WorkoutsViewState createState() => _WorkoutsViewState();
@@ -17,76 +14,147 @@ class WorkoutsView extends StatefulWidget {
 class _WorkoutsViewState extends State<WorkoutsView> {
   List<WorkoutModel> workouts = [];
   bool isLoading = false;
-  
+
   @override
   void initState() {
     super.initState();
-    // Load workouts in a real app
-    // loadWorkouts();
   }
-  
-  // Future<void> loadWorkouts() async {
-  //   // Implementation would go here to fetch workouts from backend
-  // }
 
   @override
   Widget build(BuildContext context) {
+    final availableHeight =
+        MediaQuery.of(context).size.height -
+        AppBar().preferredSize.height -
+        MediaQuery.of(context).padding.top -
+        MediaQuery.of(context).padding.bottom -
+        32;
+    final cardHeight = availableHeight / 4;
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Exercises'),
+      appBar: AppBar(title: Text('Exercises')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            Card(
+              elevation: 50,
+              shadowColor: Colors.black,
+              color: Colors.white,
+              child: SizedBox(
+                width: double.infinity,
+                height: cardHeight,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 8.0,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: Image.asset(
+                          'assets/images/abdominal_crunches.png',
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        flex: 3,
+                        child: Text(
+                          'Abdominal Crunches',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          textAlign: TextAlign.left,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Card(
+              elevation: 50,
+              shadowColor: Colors.black,
+              color: Colors.white,
+              child: SizedBox(
+                width: double.infinity,
+                height: cardHeight,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 8.0,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: Image.asset(
+                          'assets/images/push_ups.png',
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        flex: 3,
+                        child: Text(
+                          'Push-ups',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          textAlign: TextAlign.left,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Card(
+              elevation: 50,
+              shadowColor: Colors.black,
+              color: Colors.white,
+              child: SizedBox(
+                width: double.infinity,
+                height: cardHeight,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16.0,
+                    vertical: 8.0,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: Image.asset(
+                          'assets/images/squats.png',
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        flex: 3,
+                        child: Text(
+                          'Squats',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          textAlign: TextAlign.left,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-      body: isLoading 
-        ? Center(child: CircularProgressIndicator())
-        : workouts.isEmpty 
-          ? _buildEmptyState() 
-          : _buildWorkoutsList(),
     );
-  }
-
-  Widget _buildEmptyState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.fitness_center, size: 80, color: Colors.grey[400]),
-          SizedBox(height: 16),
-          Text(
-            'No workouts yet',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-          ),
-          SizedBox(height: 8),
-          Text(
-            'Start your fitness journey here!',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.grey[600]),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildWorkoutsList() {
-    return ListView.builder(
-      itemCount: workouts.length,
-      itemBuilder: (context, index) {
-        final workout = workouts[index];
-        return Card(
-          margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: ListTile(
-            leading: Icon(Icons.fitness_center),
-            title: Text(workout.workoutType),
-            subtitle: Text('${workout.numberOfReps} reps • ${_formatDate(workout.date)}'),
-            trailing: Icon(Icons.chevron_right),
-            onTap: () {
-              // View workout details
-            },
-          ),
-        );
-      },
-    );
-  }
-  
-  String _formatDate(DateTime date) {
-    return '${date.day}/${date.month}/${date.year}';
   }
 }

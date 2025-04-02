@@ -131,7 +131,7 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
         actions: [
           IconButton(
             icon: Icon(Icons.person),
-            onPressed: () => _controller.jumpToTab(2), // Aller à l'onglet Profil
+            onPressed: () => _controller.jumpToTab(2),
           ),
         ],
       ),
@@ -152,7 +152,7 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
               ),
               SizedBox(height: 40),
               ElevatedButton(
-                onPressed: () => _controller.jumpToTab(1), // Aller à l'onglet Workouts
+                onPressed: () => _controller.jumpToTab(1), 
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(horizontal: 32, vertical: 16),
                 ),
@@ -203,7 +203,7 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
           colorBehindNavBar: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.3),
+              color: Colors.grey,
               spreadRadius: 1,
               blurRadius: 5,
               offset: Offset(0, -2),

@@ -33,7 +33,6 @@ class _UserViewState extends State<UserView> {
   Future<void> _handleSignOut(BuildContext context) async {
     if (!_mounted) return;
 
-    // Prevent multiple rapid logout attempts
     final now = DateTime.now();
     if (isSigningOut || 
         (lastSignOutAttempt != null && 

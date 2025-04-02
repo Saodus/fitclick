@@ -27,7 +27,6 @@ class _AuthCheckerViewState extends State<AuthCheckerView> {
     super.initState();
     _checkAuthStatus();
 
-    // Add a small delay before subscribing to auth changes to prevent race conditions
     Future.delayed(Duration(milliseconds: 100), () {
       if (!mounted) return;
       _authSubscription = widget.authController.onAuthStateChange.listen((event) {
