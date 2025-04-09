@@ -1,4 +1,5 @@
 import 'package:fitclick/pages/auth/abs_page.dart';
+import 'package:fitclick/pages/auth/pushup_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fitclick/models/workout_model.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
@@ -85,40 +86,49 @@ class _WorkoutsViewState extends State<WorkoutsView> {
               ),
             ),
             const SizedBox(height: 8),
-            Card(
+            InkWell(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => PushupPage(),
+                  ),
+                );
+              },
+              child: Card(
               elevation: 50,
               shadowColor: Colors.black,
               color: Colors.white,
               child: SizedBox(
-                width: double.infinity,
-                height: cardHeight,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16.0,
-                    vertical: 8.0,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        flex: 2,
-                        child: Image.asset(
-                          'assets/images/push_ups.png',
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        flex: 3,
-                        child: Text(
-                          'Push-ups',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w500,
+                  width: double.infinity,
+                  height: cardHeight,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16.0,
+                      vertical: 8.0,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: Image.asset(
+                            'assets/images/push_ups.png',
+                            fit: BoxFit.contain,
                           ),
-                          textAlign: TextAlign.left,
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 16),
+                        Expanded(
+                          flex: 3,
+                          child: Text(
+                            'Push-ups',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            textAlign: TextAlign.left,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
