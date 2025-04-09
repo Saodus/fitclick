@@ -1,3 +1,4 @@
+import 'package:fitclick/pages/auth/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fitclick/views/register_view.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
@@ -22,8 +23,9 @@ class RegistrationPage extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('User registered successfully')),
         );
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => LoginPage()),
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => HomePage()),
+          (route) => false,
         );
       },
     );
