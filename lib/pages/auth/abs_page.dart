@@ -4,7 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
 
 class AbsPage extends StatefulWidget {
-  const AbsPage({super.key});
+  final int cycle;
+  final int reps;
+  final int steps;
+
+  const AbsPage({super.key, required this.cycle, required this.reps, required this.steps});
 
   @override
   State<AbsPage> createState() => _AbsPageState();

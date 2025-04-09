@@ -4,7 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
 class PushupPage extends StatefulWidget {
-  const PushupPage({super.key});
+  final int cycle;
+  final int reps;
+  final int steps;
+
+  const PushupPage({super.key, required this.cycle, required this.reps, required this.steps});
 
   @override
   State<PushupPage> createState() => _PushupPageState();
