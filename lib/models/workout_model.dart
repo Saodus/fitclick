@@ -1,39 +1,35 @@
-
 class WorkoutModel {
-
-  String id;
-  String userId;
-  String workoutType;
-  int numberOfReps;
-  DateTime date;
-
+  final int? id;
+  final String userId;
+  final int workoutTypeId;
+  final int numberOfReps;
+  final DateTime createdAt;
 
   WorkoutModel({
-    required this.id,
+    this.id,
     required this.userId,
-    required this.workoutType,
+    required this.workoutTypeId,
     required this.numberOfReps,
-    required this.date,
-  });
+    DateTime? createdAt,
+  }) : this.createdAt = createdAt ?? DateTime.now();
   
   factory WorkoutModel.fromJson(Map<String, dynamic> json) {
     return WorkoutModel(
       id: json['id'],
       userId: json['userId'],
-      workoutType: json['workoutType'],
+      workoutTypeId: json['workoutType'],
       numberOfReps: json['numberOfReps'],
-      date: DateTime.parse(json['date']),
+      createdAt: DateTime.parse(json['created_at']),
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'id': id,
+      if (id != null) 'id': id,
       'userId': userId,
-      'workoutType': workoutType,
+      'workoutType': workoutTypeId,
       'numberOfReps': numberOfReps,
-      'date': date.toIso8601String(),
+      'created_at': createdAt.toIso8601String(),
     };
   }
-
 }

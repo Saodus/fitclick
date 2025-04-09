@@ -1,7 +1,7 @@
 import 'package:fitclick/pages/auth/abs_page.dart';
 import 'package:fitclick/pages/auth/pushup_page.dart';
 import 'package:flutter/material.dart';
-import 'package:fitclick/models/workout_model.dart';
+import 'package:fitclick/models/exercise_model.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
 
 class WorkoutsView extends StatefulWidget {
@@ -14,12 +14,61 @@ class WorkoutsView extends StatefulWidget {
 }
 
 class _WorkoutsViewState extends State<WorkoutsView> {
-  List<WorkoutModel> workouts = [];
+  final List<ExerciseModel> exercises = ExerciseModel.getDefaultExercises();
   bool isLoading = false;
 
-  @override
-  void initState() {
-    super.initState();
+  Widget _buildExerciseCard(ExerciseModel exercise, double cardHeight) {
+    return InkWell(
+      onTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => exercise.type == 'abs' 
+              ? AbsPage() 
+              : exercise.type == 'pushups'
+                ? PushupPage()
+                : throw UnimplementedError('Exercise type ${exercise.type} not implemented'),
+          ),
+        );
+      },
+      child: Card(
+        elevation: 50,
+        shadowColor: Colors.black,
+        color: Colors.white,
+        child: SizedBox(
+          width: double.infinity,
+          height: cardHeight,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 8.0,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: Image.asset(
+                    exercise.imagePath,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    exercise.title,
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    textAlign: TextAlign.left,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -36,143 +85,10 @@ class _WorkoutsViewState extends State<WorkoutsView> {
       appBar: AppBar(title: Text('Exercises')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            InkWell(
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => AbsPage(),
-                  ),
-                );
-              },
-              child: Card(
-                elevation: 50,
-                shadowColor: Colors.black,
-                color: Colors.white,
-                child: SizedBox(
-                  width: double.infinity,
-                  height: cardHeight,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0,
-                      vertical: 8.0,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: Image.asset(
-                            'assets/images/abdominal_crunches.png',
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          flex: 3,
-                          child: Text(
-                            'Abdominal Crunches',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w500,
-                            ),
-                            textAlign: TextAlign.left,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            InkWell(
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => PushupPage(),
-                  ),
-                );
-              },
-              child: Card(
-              elevation: 50,
-              shadowColor: Colors.black,
-              color: Colors.white,
-              child: SizedBox(
-                  width: double.infinity,
-                  height: cardHeight,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0,
-                      vertical: 8.0,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: Image.asset(
-                            'assets/images/push_ups.png',
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          flex: 3,
-                          child: Text(
-                            'Push-ups',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w500,
-                            ),
-                            textAlign: TextAlign.left,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Card(
-              elevation: 50,
-              shadowColor: Colors.black,
-              color: Colors.white,
-              child: SizedBox(
-                width: double.infinity,
-                height: cardHeight,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16.0,
-                    vertical: 8.0,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        flex: 2,
-                        child: Image.asset(
-                          'assets/images/squats.png',
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        flex: 3,
-                        child: Text(
-                          'Squats',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w500,
-                          ),
-                          textAlign: TextAlign.left,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
+        child: ListView.separated(
+          itemCount: exercises.length,
+          separatorBuilder: (context, index) => const SizedBox(height: 8),
+          itemBuilder: (context, index) => _buildExerciseCard(exercises[index], cardHeight),
         ),
       ),
     );
