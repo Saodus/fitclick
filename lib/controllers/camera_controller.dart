@@ -98,12 +98,24 @@ class _CameraControllerState extends State<CameraControllerWidget> {
 
   @override
   void dispose() {
-    _controller.stopImageStream().then((_) {
-      _controller.dispose();
-    }).catchError((e) {
-      print('Error stopping image stream: $e');
-      _controller.dispose();
-    });
+    // Check if controller is initialized and has active stream before stopping
+    if (_controller.value.isInitialized) {
+      try {
+        if (_controller.value.isStreamingImages) {
+          _controller.stopImageStream().then((_) {
+            _controller.dispose();
+          }).catchError((e) {
+            print('Error stopping image stream: $e');
+            _controller.dispose();
+          });
+        } else {
+          _controller.dispose();
+        }
+      } catch (e) {
+        print('Error during camera disposal: $e');
+        _controller.dispose();
+      }
+    }
     super.dispose();
   }
 
