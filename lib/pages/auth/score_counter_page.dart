@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:fitclick/controllers/camera_controller.dart';
+import 'package:fitclick/main.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mlkit_commons/google_mlkit_commons.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -107,6 +108,26 @@ class _ScoreCounterPageState extends State<ScoreCounterPage> {
                       fontSize: 72,
                       fontWeight: FontWeight.bold,
                     ),
+                  ),
+                  TextButton.icon(
+                    icon: const Icon(Icons.save),
+                    label: const Text('Save score'),
+                    onPressed: () async {
+                      try {
+                        final response = await supabase
+                        .from('Reps')
+                        .insert({
+                          'workoutType': widget.title == 'Abs' ? 1 : widget.title == 'Pushups' ? 2 : 3,
+                          'numberOfReps': widget.score,
+                          'userId': supabase.auth.currentUser?.id,
+                        });
+                        if (mounted) {
+                          Navigator.of(context).pop();
+                        }
+                      } catch (e) {
+                        print('Erreur lors de l\'enregistrement du score...');
+                      }
+                    },
                   ),
                 ],
               ),

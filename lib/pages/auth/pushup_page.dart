@@ -1,6 +1,5 @@
-import 'package:fitclick/pages/auth/score_counter.page.dart';
+import 'package:fitclick/pages/auth/score_counter_page.dart';
 import 'package:flutter/material.dart';
-import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
 class PushupPage extends StatefulWidget {
