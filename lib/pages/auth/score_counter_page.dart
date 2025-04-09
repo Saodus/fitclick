@@ -27,11 +27,13 @@ class _ScoreCounterPageState extends State<ScoreCounterPage> {
   List<CameraDescription> cameras = [];
   bool _isLoading = true;
   CameraDescription? firstCamera;
+  late DateTime now;
 
   @override
   void initState() {
     super.initState();
     _initializeCamera();
+    now = DateTime.now();
   }
 
   Future<void> _initializeCamera() async {
@@ -73,6 +75,7 @@ class _ScoreCounterPageState extends State<ScoreCounterPage> {
         'workoutType': widget.title == 'Abs' ? 1 : widget.title == 'Pushups' ? 2 : 3,
         'numberOfReps': widget.score,
         'userId': supabase.auth.currentUser?.id,
+        'startedAt': now.toUtc().toIso8601String(),
       });
       if (mounted) {
         Navigator.of(context).pop();
