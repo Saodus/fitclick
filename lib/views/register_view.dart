@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:fitclick/controllers/auth_controller.dart';
 
 class RegisterView extends StatelessWidget {
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
-  final AuthController authController;
-  final Function(String) onError;
-  final VoidCallback onSuccess;
+  final TextEditingController emailController;
+  final TextEditingController passwordController;
+  final VoidCallback onRegisterPressed;
 
   RegisterView({
     super.key,
-    required this.authController,
-    required this.onError,
-    required this.onSuccess,
+    required this.emailController,
+    required this.passwordController,
+    required this.onRegisterPressed,
   });
 
   @override
@@ -34,17 +31,7 @@ class RegisterView extends StatelessWidget {
             ),
             SizedBox(height: 16),
             ElevatedButton(
-              onPressed: () async {
-                try {
-                  await authController.signUp(
-                    email: emailController.text,
-                    password: passwordController.text,
-                  );
-                  onSuccess();
-                } catch (e) {
-                  onError(e.toString());
-                }
-              },
+              onPressed: onRegisterPressed,
               child: Text('Register'),
             ),
           ],

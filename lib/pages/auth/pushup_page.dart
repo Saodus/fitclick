@@ -15,7 +15,9 @@ class _PushupPageState extends State<PushupPage> {
 
   void processImage(InputImage inputImage) async {
     await _controller.processImage(inputImage);
-    setState(() {}); // Update UI with new pushups count
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   @override

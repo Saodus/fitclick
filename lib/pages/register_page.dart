@@ -11,22 +11,30 @@ class RegistrationPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authController = AuthController(supabase: supabase);
+    final emailController = TextEditingController();
+    final passwordController = TextEditingController();
 
     return RegisterView(
-      authController: authController,
-      onError: (error) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Registration error: $error')),
-        );
-      },
-      onSuccess: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('User registered successfully')),
-        );
-        Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (context) => HomePage()),
-          (route) => false,
-        );
+      emailController: emailController,
+      passwordController: passwordController,
+      onRegisterPressed: () async {
+        try {
+          await authController.signUp(
+            email: emailController.text,
+            password: passwordController.text,
+          );
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('User registered successfully')),
+          );
+          Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (context) => HomePage()),
+            (route) => false,
+          );
+        } catch (e) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Registration error: ${e.toString()}')),
+          );
+        }
       },
     );
   }

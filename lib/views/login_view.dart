@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:fitclick/controllers/auth_controller.dart';
 
 class LoginView extends StatelessWidget {
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
-  final AuthController authController;
-  final Function(String) onError;
-  final VoidCallback onSuccess;
+  final TextEditingController emailController;
+  final TextEditingController passwordController;
+  final VoidCallback onLoginPressed;
   final VoidCallback onRegisterPressed;
 
   LoginView({
     super.key,
-    required this.authController,
-    required this.onError,
-    required this.onSuccess,
+    required this.emailController,
+    required this.passwordController,
+    required this.onLoginPressed,
     required this.onRegisterPressed,
   });
 
@@ -36,17 +33,7 @@ class LoginView extends StatelessWidget {
             ),
             SizedBox(height: 16),
             ElevatedButton(
-              onPressed: () async {
-                try {
-                  await authController.signIn(
-                    email: emailController.text,
-                    password: passwordController.text,
-                  );
-                  onSuccess();
-                } catch (e) {
-                  onError(e.toString());
-                }
-              },
+              onPressed: onLoginPressed,
               child: Text('Login'),
             ),
             SizedBox(height: 16),

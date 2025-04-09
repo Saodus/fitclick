@@ -1,69 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:fitclick/models/user_model.dart';
-import 'package:fitclick/pages/auth/auth_checker_page.dart';
 
-class UserView extends StatefulWidget {
+class UserView extends StatelessWidget {
   final UserModel? user;
-  final AuthController authController;
+  final bool isSigningOut;
   final VoidCallback onSignOut;
 
   const UserView({
     super.key,
     required this.user,
-    required this.authController,
+    required this.isSigningOut,
     required this.onSignOut,
   });
-
-  @override
-  _UserViewState createState() => _UserViewState();
-}
-
-class _UserViewState extends State<UserView> {
-  bool isSigningOut = false;
-  DateTime? lastSignOutAttempt;
-  bool _mounted = true;
-
-  @override
-  void dispose() {
-    _mounted = false;
-    super.dispose();
-  }
-
-  Future<void> _handleSignOut(BuildContext context) async {
-    if (!_mounted) return;
-
-    final now = DateTime.now();
-    if (isSigningOut || 
-        (lastSignOutAttempt != null && 
-         now.difference(lastSignOutAttempt!) < Duration(seconds: 2))) {
-      return;
-    }
-
-    setState(() {
-      isSigningOut = true;
-      lastSignOutAttempt = now;
-    });
-
-    try {
-      await widget.authController.signOut();
-      if (_mounted) {
-        widget.onSignOut();
-      }
-    } catch (e) {
-      if (_mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error signing out: $e')),
-        );
-      }
-    } finally {
-      if (_mounted) {
-        setState(() {
-          isSigningOut = false;
-        });
-      }
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +21,7 @@ class _UserViewState extends State<UserView> {
         actions: [
           IconButton(
             icon: Icon(Icons.logout),
-            onPressed: isSigningOut ? null : () => _handleSignOut(context),
+            onPressed: isSigningOut ? null : onSignOut,
           )
         ],
       ),
@@ -92,12 +40,12 @@ class _UserViewState extends State<UserView> {
                     ),
                   ),
                 Text(
-                  'Email: ${widget.user?.email ?? 'Not available'}',
+                  'Email: ${user?.email ?? 'Not available'}',
                   style: TextStyle(fontSize: 18),
                 ),
                 SizedBox(height: 16),
                 Text(
-                  'User ID: ${widget.user?.id ?? 'Not available'}',
+                  'User ID: ${user?.id ?? 'Not available'}',
                   style: TextStyle(fontSize: 16),
                 ),
               ],

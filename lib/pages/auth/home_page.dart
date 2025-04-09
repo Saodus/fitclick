@@ -3,10 +3,10 @@ import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:fitclick/views/home_view.dart';
 import 'package:fitclick/views/home_screen_view.dart';
 import 'package:fitclick/views/workouts_view.dart';
-import 'package:fitclick/views/user_view.dart';
 import 'package:fitclick/models/user_model.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:fitclick/pages/login_page.dart';
+import 'package:fitclick/pages/auth/user_page.dart';
 import 'package:fitclick/main.dart';
 
 class HomePage extends StatefulWidget {
@@ -87,11 +87,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         onExercisePressed: () => _controller.jumpToTab(1),
       ),
       WorkoutsView(authController: _authController),
-      UserView(
-        user: currentUser,
-        authController: _authController,
-        onSignOut: _handleSignOut,
-      ),
+      const UserPage(),
     ];
   }
 

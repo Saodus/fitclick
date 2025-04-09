@@ -16,6 +16,8 @@ class _UserPageState extends State<UserPage> {
   late final AuthController _authController;
   UserModel? _user;
   bool _isLoading = true;
+  bool _isSigningOut = false;
+  DateTime? _lastSignOutAttempt;
 
   @override
   void initState() {
@@ -43,6 +45,42 @@ class _UserPageState extends State<UserPage> {
     }
   }
 
+  Future<void> _handleSignOut() async {
+    final now = DateTime.now();
+    if (_isSigningOut || 
+        (_lastSignOutAttempt != null && 
+         now.difference(_lastSignOutAttempt!) < Duration(seconds: 2))) {
+      return;
+    }
+
+    setState(() {
+      _isSigningOut = true;
+      _lastSignOutAttempt = now;
+    });
+
+    try {
+      await _authController.signOut();
+      if (mounted) {
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (context) => LoginPage()),
+          (route) => false,
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error signing out: $e')),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSigningOut = false;
+        });
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
@@ -55,13 +93,8 @@ class _UserPageState extends State<UserPage> {
 
     return UserView(
       user: _user,
-      authController: _authController,
-      onSignOut: () {
-        Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (context) => LoginPage()),
-          (route) => false,
-        );
-      },
+      isSigningOut: _isSigningOut,
+      onSignOut: _handleSignOut,
     );
   }
 }

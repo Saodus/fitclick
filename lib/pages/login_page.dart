@@ -11,19 +11,27 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authController = AuthController(supabase: supabase);
+    final emailController = TextEditingController();
+    final passwordController = TextEditingController();
 
     return LoginView(
-      authController: authController,
-      onError: (error) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Login error: $error')),
-        );
-      },
-      onSuccess: () {
-        Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (context) => HomePage()),
-          (route) => false,
-        );
+      emailController: emailController,
+      passwordController: passwordController,
+      onLoginPressed: () async {
+        try {
+          await authController.signIn(
+            email: emailController.text,
+            password: passwordController.text,
+          );
+          Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (context) => HomePage()),
+            (route) => false,
+          );
+        } catch (e) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Login error: ${e.toString()}')),
+          );
+        }
       },
       onRegisterPressed: () {
         Navigator.of(context).push(

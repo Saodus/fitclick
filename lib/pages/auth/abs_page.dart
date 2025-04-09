@@ -15,7 +15,9 @@ class _AbsPageState extends State<AbsPage> {
 
   void processImage(InputImage inputImage) async {
     await _controller.processImage(inputImage);
-    setState(() {}); // Update UI with new abs count
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   @override
