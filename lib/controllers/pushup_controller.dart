@@ -1,24 +1,42 @@
+import 'dart:math';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
-import 'dart:math' as math;
 
 class PushupController {
   int pushups = 0;
-  bool isPosDetected = false;
   bool _isProcessing = false;
+  bool _isDownPosition = false; // Indique si la position basse est confirmée
+
+  // Compteurs pour filtrer le bruit sur plusieurs frames
+  int _consecutiveBottomFrames = 0;
+  int _consecutiveTopFrames = 0;
+  final int _requiredConsecutiveFrames = 3; // Nombre minimal de frames consécutives pour valider la position
+
+  // Seuils en radians
+  // _extendedThreshold : seuil pour la position haute (bras tendus)
+  // _bentThreshold : seuil pour la position basse (bras pliés)
+  final double _extendedThreshold = 2.5; // Par exemple ~143° en radians
+  final double _bentThreshold = 1.5; // Par exemple ~86° en radians
+
   final PoseDetector poseDetector = PoseDetector(
     options: PoseDetectorOptions(),
   );
 
-  double _calculateAngle(PoseLandmark point1, PoseLandmark point2, PoseLandmark point3) {
-    double angle = math.atan2(point3.y - point2.y, point3.x - point2.x) -
-                  math.atan2(point1.y - point2.y, point1.x - point2.x);
-    
-    // Convertir en degrés et normaliser entre 0 et 180
-    angle = angle * 180 / math.pi;
-    if (angle < 0) {
-      angle += 360;
-    }
-    return angle > 180 ? 360 - angle : angle;
+  // Calculate the angle between three points (landmarks)
+  // using the cosine rule.
+  // The angle is calculated in radians.
+  // first is Shoulder, vertex is Elbow, second is Wrist
+  double _calculateAngle(PoseLandmark first, PoseLandmark vertex, PoseLandmark second) {
+    final dx1 = first.x - vertex.x;
+    final dy1 = first.y - vertex.y;
+    final dx2 = second.x - vertex.x;
+    final dy2 = second.y - vertex.y;
+    final dot = dx1 * dx2 + dy1 * dy2;
+    final norm1 = sqrt(dx1 * dx1 + dy1 * dy1);
+    final norm2 = sqrt(dx2 * dx2 + dy2 * dy2);
+    if (norm1 == 0 || norm2 == 0) return 0.0;
+    double cosineAngle = dot / (norm1 * norm2);
+    cosineAngle = cosineAngle.clamp(-1.0, 1.0);
+    return acos(cosineAngle);
   }
 
   Future<void> processImage(InputImage inputImage) async {
@@ -26,32 +44,58 @@ class PushupController {
     _isProcessing = true;
 
     try {
-      final pose = await poseDetector.processImage(inputImage);
-      if (pose.isNotEmpty) {
-          var leftShoulder = pose[0].landmarks[PoseLandmarkType.leftShoulder]!;
-          var rightShoulder = pose[0].landmarks[PoseLandmarkType.rightShoulder]!;
-          var leftWrist = pose[0].landmarks[PoseLandmarkType.leftWrist]!;
-          var rightWrist = pose[0].landmarks[PoseLandmarkType.rightWrist]!;
-          var leftElbow = pose[0].landmarks[PoseLandmarkType.leftElbow]!;
-          var rightElbow = pose[0].landmarks[PoseLandmarkType.rightElbow]!;
+      final poses = await poseDetector.processImage(inputImage);
+      if (poses.isNotEmpty) {
+        final pose = poses[0];
 
-          // Calculer les angles des deux coudes
-          double leftArmAngle = _calculateAngle(leftShoulder, leftElbow, leftWrist);
-          double rightArmAngle = _calculateAngle(rightShoulder, rightElbow, rightWrist);
+        if (pose.landmarks.containsKey(PoseLandmarkType.leftShoulder) &&
+            pose.landmarks.containsKey(PoseLandmarkType.leftElbow) &&
+            pose.landmarks.containsKey(PoseLandmarkType.leftWrist) &&
+            pose.landmarks.containsKey(PoseLandmarkType.rightShoulder) &&
+            pose.landmarks.containsKey(PoseLandmarkType.rightElbow) &&
+            pose.landmarks.containsKey(PoseLandmarkType.rightWrist)) {
 
-          // Position basse: angle du coude autour de 90 degrés ou moins
-          if ((leftArmAngle <= 100 || rightArmAngle <= 100) && !isPosDetected) {
-            isPosDetected = true;
-            pushups += 1;
-            print('push-up détecté! Total: $pushups');
-            print('Angles - Gauche: $leftArmAngle°, Droite: $rightArmAngle°');
-          } 
-          // Position haute: angle du coude proche de 180 degrés
-          else if (isPosDetected && (leftArmAngle >= 160 || rightArmAngle >= 160)) {
-            isPosDetected = false;
-            print('Retour position haute détecté');
-            print('Angles - Gauche: $leftArmAngle°, Droite: $rightArmAngle°');
+          final leftShoulder = pose.landmarks[PoseLandmarkType.leftShoulder]!;
+          final leftElbow = pose.landmarks[PoseLandmarkType.leftElbow]!;
+          final leftWrist = pose.landmarks[PoseLandmarkType.leftWrist]!;
+          final rightShoulder = pose.landmarks[PoseLandmarkType.rightShoulder]!;
+          final rightElbow = pose.landmarks[PoseLandmarkType.rightElbow]!;
+          final rightWrist = pose.landmarks[PoseLandmarkType.rightWrist]!;
+
+          final leftAngle = _calculateAngle(leftShoulder, leftElbow, leftWrist);
+          final rightAngle = _calculateAngle(rightShoulder, rightElbow, rightWrist);
+
+          print('Angle coude gauche: ${leftAngle.toStringAsFixed(2)} rad, Angle coude droit: ${rightAngle.toStringAsFixed(2)} rad');
+
+          bool isBottomPosition = (leftAngle < _bentThreshold && rightAngle < _bentThreshold);
+          bool isTopPosition = (leftAngle > _extendedThreshold && rightAngle > _extendedThreshold);
+
+          if (isBottomPosition) {
+            _consecutiveBottomFrames++;
+          } else {
+            _consecutiveBottomFrames = 0;
           }
+
+          if (isTopPosition) {
+            _consecutiveTopFrames++;
+          } else {
+            _consecutiveTopFrames = 0;
+          }
+
+          if (_consecutiveBottomFrames >= _requiredConsecutiveFrames && !_isDownPosition) {
+            _isDownPosition = true;
+            print('Position basse confirmée.');
+          }
+
+          if (_isDownPosition && _consecutiveTopFrames >= _requiredConsecutiveFrames) {
+            _isDownPosition = false;
+            pushups++;
+            print('Pompe détectée ! Total: $pushups');
+
+            _consecutiveBottomFrames = 0;
+            _consecutiveTopFrames = 0;
+          }
+        }
       }
     } catch (e) {
       print('Erreur lors du traitement de l\'image: $e');
@@ -60,6 +104,7 @@ class PushupController {
     }
   }
 
+  /// Libère les ressources en fermant le poseDetector
   void dispose() {
     poseDetector.close();
   }
