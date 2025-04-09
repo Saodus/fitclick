@@ -1,5 +1,6 @@
 import 'package:fitclick/pages/auth/abs_page.dart';
 import 'package:fitclick/pages/auth/pushup_page.dart';
+import 'package:fitclick/pages/auth/workout_settings_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fitclick/models/exercise_model.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
@@ -23,10 +24,12 @@ class _WorkoutsViewState extends State<WorkoutsView> {
         Navigator.of(context).push(
           MaterialPageRoute(
             builder: (context) => exercise.type == 'abs' 
-              ? AbsPage() 
+              ? WorkoutSettingsPage(exercice: exercise.type) 
               : exercise.type == 'pushups'
-                ? PushupPage()
-                : throw UnimplementedError('Exercise type ${exercise.type} not implemented'),
+                ? WorkoutSettingsPage(exercice: exercise.type)
+                : exercise.type == 'squats'
+                  ? WorkoutSettingsPage(exercice: exercise.type)
+                  : throw UnimplementedError('Exercise type ${exercise.type} not implemented'),
           ),
         );
       },
