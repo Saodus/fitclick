@@ -40,7 +40,7 @@ class ScoreCounterView extends StatelessWidget {
               color: Theme.of(context).scaffoldBackgroundColor,
             ),
             if (cameras.isNotEmpty && firstCamera != null) Opacity(
-              opacity: 0,
+              opacity: 1,
               child: SizedBox(
                 width: 1,
                 height: 1,
