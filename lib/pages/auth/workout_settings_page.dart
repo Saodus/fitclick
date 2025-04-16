@@ -1,5 +1,6 @@
 import 'package:fitclick/pages/auth/abs_page.dart';
 import 'package:fitclick/pages/auth/pushup_page.dart';
+import 'package:fitclick/pages/auth/squat_page.dart';
 import 'package:fitclick/views/workout_settings_view.dart';
 import 'package:flutter/material.dart';
 
@@ -25,6 +26,11 @@ class WorkoutSettingsPage extends StatelessWidget {
         );
         break;
       case 'squats':
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(
+            builder: (context) => SquatPage(cycle: cycle, reps: reps, steps: steps)
+          )
+        );
         break;
       default:
         // Handle unknown exercise
