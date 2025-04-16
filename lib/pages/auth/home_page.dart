@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:fitclick/views/home_view.dart';
-import 'package:fitclick/views/home_screen_view.dart';
 import 'package:fitclick/views/workouts_view.dart';
 import 'package:fitclick/models/user_model.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
@@ -82,11 +81,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   List<Widget> _buildScreens() {
     return [
-      HomeScreenView(
-        onProfilePressed: () => _controller.jumpToTab(2),
-        onExercisePressed: () => _controller.jumpToTab(1),
-      ),
-      WorkoutsView(authController: _authController),
+      WorkoutsView(authController: _authController, type: 'Exercices'),
+      WorkoutsView(authController: _authController, type: 'Statistics'),
       const UserPage(),
     ];
   }

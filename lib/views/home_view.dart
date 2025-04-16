@@ -21,14 +21,14 @@ class HomeView extends StatelessWidget {
   List<PersistentBottomNavBarItem> _navBarItems() {
     return [
       PersistentBottomNavBarItem(
-        icon: Icon(Icons.home),
-        title: "Home",
+        icon: Icon(Icons.fitness_center),
+        title: "Workouts",
         activeColorPrimary: Colors.blue,
         inactiveColorPrimary: Colors.grey,
       ),
       PersistentBottomNavBarItem(
-        icon: Icon(Icons.fitness_center),
-        title: "Workouts",
+        icon: Icon(Icons.auto_graph_outlined),
+        title: "Stats",
         activeColorPrimary: Colors.blue,
         inactiveColorPrimary: Colors.grey,
       ),

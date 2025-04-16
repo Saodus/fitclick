@@ -1,5 +1,4 @@
-import 'package:fitclick/pages/auth/abs_page.dart';
-import 'package:fitclick/pages/auth/pushup_page.dart';
+import 'package:fitclick/pages/auth/workout_stats_page.dart';
 import 'package:fitclick/pages/auth/workout_settings_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fitclick/models/exercise_model.dart';
@@ -7,8 +6,9 @@ import 'package:fitclick/controllers/auth_controller.dart';
 
 class WorkoutsView extends StatefulWidget {
   final AuthController authController;
+  final String type;
 
-  const WorkoutsView({super.key, required this.authController});
+  const WorkoutsView({super.key, required this.authController, required this.type });
 
   @override
   _WorkoutsViewState createState() => _WorkoutsViewState();
@@ -22,16 +22,14 @@ class _WorkoutsViewState extends State<WorkoutsView> {
     return InkWell(
       onTap: () {
         Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (context) => exercise.type == 'abs' 
-              ? WorkoutSettingsPage(exercice: exercise.type) 
-              : exercise.type == 'pushups'
-                ? WorkoutSettingsPage(exercice: exercise.type)
-                : exercise.type == 'squats'
-                  ? WorkoutSettingsPage(exercice: exercise.type)
-                  : throw UnimplementedError('Exercise type ${exercise.type} not implemented'),
-          ),
-        );
+        MaterialPageRoute(
+          builder: (context) => (exercise.type == 'abs' || exercise.type == 'pushups' || exercise.type == 'squats') && widget.type=="Exercices"
+            ? WorkoutSettingsPage(exercice: exercise.type) 
+              : (exercise.type == 'abs' || exercise.type == 'pushups' || exercise.type == 'squats') && widget.type=="Statistics"
+              ? WorkoutStatsPage(exercice: exercise.type) :
+                throw UnimplementedError('Exercise type ${exercise.type} not implemented'),
+        ),
+      );
       },
       child: Card(
         elevation: 50,
@@ -85,7 +83,7 @@ class _WorkoutsViewState extends State<WorkoutsView> {
     final cardHeight = availableHeight / 4;
 
     return Scaffold(
-      appBar: AppBar(title: Text('Exercises')),
+      appBar: AppBar(title: Text(widget.type)),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: ListView.separated(
