@@ -18,6 +18,10 @@ class _UserPageState extends State<UserPage> {
   bool _isLoading = true;
   bool _isSigningOut = false;
   DateTime? _lastSignOutAttempt;
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
+
 
   @override
   void initState() {
@@ -60,12 +64,6 @@ class _UserPageState extends State<UserPage> {
 
     try {
       await _authController.signOut();
-      if (mounted) {
-        Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (context) => LoginPage()),
-          (route) => false,
-        );
-      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -78,6 +76,32 @@ class _UserPageState extends State<UserPage> {
           _isSigningOut = false;
         });
       }
+    }
+  }
+
+  Future<void> _updateEmail() async {
+    try {
+      await _authController.updateEmail(_emailController.text);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Email updated successfully')),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error updating email: $e')),
+      );
+    }
+  }
+
+  Future<void> _updatePassword() async {
+    try {
+      await _authController.updatePassword(_passwordController.text, _confirmPasswordController.text);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Password updated successfully')),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error updating password: $e')),
+      );
     }
   }
 
@@ -94,7 +118,12 @@ class _UserPageState extends State<UserPage> {
     return UserView(
       user: _user,
       isSigningOut: _isSigningOut,
-      onSignOut: _handleSignOut,
+      onSignOut: _handleSignOut, 
+      emailController: _emailController, 
+      passwordController: _passwordController,
+      confirmPasswordController: _confirmPasswordController,
+      onUpdateEmail: _updateEmail,
+      onUpdatePassword: _updatePassword,
     );
   }
 }

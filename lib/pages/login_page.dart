@@ -23,10 +23,6 @@ class LoginPage extends StatelessWidget {
             email: emailController.text,
             password: passwordController.text,
           );
-          Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(builder: (context) => HomePage()),
-            (route) => false,
-          );
         } catch (e) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text('Login error: ${e.toString()}')),

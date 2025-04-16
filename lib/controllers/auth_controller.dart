@@ -44,5 +44,31 @@ class AuthController {
     await supabase.auth.signOut();
   }
 
+  Future<void> resetPassword(String email) async {
+    await supabase.auth.resetPasswordForEmail(email);
+  }
+
+  Future<void> updatePassword (String newPassword, String confirmPassword) async {
+    final user = supabase.auth.currentUser;
+    if (user != null && newPassword == confirmPassword) {
+      await supabase.auth.updateUser(
+        UserAttributes(password: newPassword),
+      );
+    } else {
+      throw Exception("Passwords do not match or user is not authenticated.");
+    }
+  }
+
+  Future<void> updateEmail(String newEmail) async {
+    final user = supabase.auth.currentUser;
+    if (user != null) {
+      await supabase.auth.updateUser(
+        UserAttributes(email: newEmail),
+      );
+    } else {
+      throw Exception("User is not authenticated.");
+    }
+  }
+
   Stream<AuthState> get onAuthStateChange => supabase.auth.onAuthStateChange;
 }
