@@ -44,10 +44,6 @@ class AuthController {
     await supabase.auth.signOut();
   }
 
-  Future<void> resetPassword(String email) async {
-    await supabase.auth.resetPasswordForEmail(email);
-  }
-
   Future<void> updatePassword (String newPassword, String confirmPassword) async {
     final user = supabase.auth.currentUser;
     if (user != null && newPassword == confirmPassword) {
