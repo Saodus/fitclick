@@ -4,18 +4,14 @@ import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 class PushupController {
   int pushups = 0;
   bool _isProcessing = false;
-  bool _isDownPosition = false; // Indique si la position basse est confirmée
+  bool _isDownPosition = false; 
 
-  // Compteurs pour filtrer le bruit sur plusieurs frames
   int _consecutiveBottomFrames = 0;
   int _consecutiveTopFrames = 0;
-  final int _requiredConsecutiveFrames = 3; // Nombre minimal de frames consécutives pour valider la position
+  final int _requiredConsecutiveFrames = 3; 
 
-  // Seuils en radians
-  // _extendedThreshold : seuil pour la position haute (bras tendus)
-  // _bentThreshold : seuil pour la position basse (bras pliés)
-  final double _extendedThreshold = 2.5; // Par exemple ~143° en radians
-  final double _bentThreshold = 1.5; // Par exemple ~86° en radians
+  final double _extendedThreshold = 2.5; 
+  final double _bentThreshold = 1.5; 
 
   final PoseDetector poseDetector = PoseDetector(
     options: PoseDetectorOptions(),
@@ -104,7 +100,6 @@ class PushupController {
     }
   }
 
-  /// Libère les ressources en fermant le poseDetector
   void dispose() {
     poseDetector.close();
   }
