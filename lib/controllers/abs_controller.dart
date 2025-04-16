@@ -10,22 +10,18 @@ class AbsController {
   int _consecutiveTopFrames = 0;
   final int _requiredConsecutiveFrames = 3;
 
-  // Seuils en radians pour la détection des crunchs:
-  // Position étendue (corps à plat) -> angle élevé au niveau de la hanche
-  // Position crunchée -> angle réduit.
-  // Ces valeurs sont des points de référence à calibrer expérimentalement.
-  final double _extendedThreshold = 2.3 ; // Par exemple: position à plat
-  final double _bentThreshold = 2;     // Par exemple: position crunchée
+  final double _extendedThreshold = 2.3 ;
+  final double _bentThreshold = 2; 
 
-  // Tolérance de 10° en radians (~0.1745 rad)
   final double tolerance = 10 * pi / 180;
 
   final PoseDetector poseDetector = PoseDetector(
     options: PoseDetectorOptions(),
   );
 
-  /// Calcule l'angle en radians entre deux vecteurs formés par les points:
-  /// first (épaules), vertex (hanche) et second (genou).
+  // Calculate the angle between three points (landmarks)
+  // using the cosine rule.
+  // The angle is calculated in radians.
   double _calculateAngle(PoseLandmark first, PoseLandmark vertex, PoseLandmark second) {
     final dx1 = first.x - vertex.x;
     final dy1 = first.y - vertex.y;
@@ -49,7 +45,6 @@ class AbsController {
       if (poses.isNotEmpty) {
         final pose = poses[0];
 
-        // Vérification de l'existence des landmarks nécessaires
         if (pose.landmarks.containsKey(PoseLandmarkType.leftShoulder) &&
             pose.landmarks.containsKey(PoseLandmarkType.leftHip) &&
             pose.landmarks.containsKey(PoseLandmarkType.leftKnee) &&
@@ -64,26 +59,21 @@ class AbsController {
           final rightHip = pose.landmarks[PoseLandmarkType.rightHip]!;
           final rightKnee = pose.landmarks[PoseLandmarkType.rightKnee]!;
 
-          // Calcul des angles à la hanche pour chaque côté
           final leftAngle = _calculateAngle(leftShoulder, leftHip, leftKnee);
           final rightAngle = _calculateAngle(rightShoulder, rightHip, rightKnee);
 
           print('Angle hanche gauche: ${leftAngle.toStringAsFixed(2)} rad, Angle hanche droite: ${rightAngle.toStringAsFixed(2)} rad');
 
-          // Pour les crunchs abdominaux :
-          // Position étendue (corps à plat) : angle proche de _extendedThreshold
           bool isBottomPosition = (leftAngle > (_extendedThreshold - tolerance) &&
                                    leftAngle < (_extendedThreshold + tolerance) &&
                                    rightAngle > (_extendedThreshold - tolerance) &&
                                    rightAngle < (_extendedThreshold + tolerance));
 
-          // Position crunchée (corps contracté) : angle proche de _bentThreshold
           bool isTopPosition = (leftAngle > (_bentThreshold - tolerance) &&
                                 leftAngle < (_bentThreshold + tolerance) &&
                                 rightAngle > (_bentThreshold - tolerance) &&
                                 rightAngle < (_bentThreshold + tolerance));
 
-          // Comptage des frames consécutives pour filtrer le bruit de détection
           if (isBottomPosition) {
             _consecutiveBottomFrames++;
           } else {
@@ -96,19 +86,16 @@ class AbsController {
             _consecutiveTopFrames = 0;
           }
 
-          // Validation stable de la position basse
           if (_consecutiveBottomFrames >= _requiredConsecutiveFrames && !_isDownPosition) {
             _isDownPosition = true;
             print('Position basse confirmée.');
           }
 
-          // Si une position crunchée stable est détectée après une position basse, incrémenter le compteur
           if (_isDownPosition && _consecutiveTopFrames >= _requiredConsecutiveFrames) {
             _isDownPosition = false;
             abs++;
             print('Crunch détecté ! Total: $abs');
 
-            // Réinitialisation des compteurs
             _consecutiveBottomFrames = 0;
             _consecutiveTopFrames = 0;
           }

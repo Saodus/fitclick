@@ -20,7 +20,6 @@ class PushupController {
   // Calculate the angle between three points (landmarks)
   // using the cosine rule.
   // The angle is calculated in radians.
-  // first is Shoulder, vertex is Elbow, second is Wrist
   double _calculateAngle(PoseLandmark first, PoseLandmark vertex, PoseLandmark second) {
     final dx1 = first.x - vertex.x;
     final dy1 = first.y - vertex.y;
