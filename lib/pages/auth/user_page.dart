@@ -3,7 +3,6 @@ import 'package:fitclick/views/user_view.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:fitclick/models/user_model.dart';
 import 'package:fitclick/main.dart';
-import 'package:fitclick/pages/login_page.dart';
 
 class UserPage extends StatefulWidget {
   const UserPage({super.key});
@@ -80,11 +79,27 @@ class _UserPageState extends State<UserPage> {
   }
 
   Future<void> _updateEmail() async {
+    if (_emailController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Veuillez saisir une adresse email')),
+      );
+      return;
+    }
+    
+    final emailRegExp = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+    if (!emailRegExp.hasMatch(_emailController.text.trim())) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Veuillez saisir une adresse email valide')),
+      );
+      return;
+    }
+    
     try {
-      await _authController.updateEmail(_emailController.text);
+      await _authController.updateEmail(_emailController.text.trim());
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Email updated successfully')),
       );
+      _emailController.clear();
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Error updating email: $e')),

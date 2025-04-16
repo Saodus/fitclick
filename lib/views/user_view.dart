@@ -1,4 +1,3 @@
-import 'dart:ffi';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -40,73 +39,89 @@ class UserView extends StatelessWidget {
         ],
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (isSigningOut)
-                  Center(
-                    child: Padding(
+        child: Center(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  if (isSigningOut)
+                    Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: CircularProgressIndicator(),
                     ),
+                  TextField(
+                    controller: emailController,
+                    decoration: InputDecoration(
+                      labelText: user?.email ??'Email',
+                      hintText: user?.email ?? 'Enter your email',
+                    ),
+                    style: TextStyle(fontSize: 18),
                   ),
-                TextField(
-                  controller: emailController,
-                  decoration: InputDecoration(
-                    labelText: 'Email',
-                    hintText: user?.email ?? 'Enter your email',
-                  ),
-                  style: TextStyle(fontSize: 18),
-                ),
-                SizedBox(height: 16),
-                ElevatedButton(
-                  onPressed: () {
-                    onUpdateEmail();
-                  },
-                  child: Text('Update Email'),
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    // show a dialog to change password
-                    showDialog(
-                      context: context,
-                      builder: (context) {
-                        return AlertDialog(
-                          title: Text('Change Password'),
-                          content: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              TextField(
-                                controller: passwordController,
-                                decoration: InputDecoration(labelText: 'New Password'),
-                                obscureText: true,
-                              ),
-                              TextField(
-                                controller: confirmPasswordController,
-                                decoration: InputDecoration(labelText: 'Confirm Password'),
-                                obscureText: true,
-                              ),
-                            ],
+                  SizedBox(height: 32),
+                  Container(
+                    width: double.infinity,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        ElevatedButton(
+                          onPressed: () {
+                            onUpdateEmail();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            minimumSize: Size(200, 45),
                           ),
-                          actions: [
-                            TextButton(
-                              onPressed: () {
-                                onUpdatePassword();
-                                Navigator.of(context).pop();
+                          child: Text('Update Email'),
+                        ),
+                        SizedBox(height: 16),
+                        ElevatedButton(
+                          onPressed: () {
+                            // show a dialog to change password
+                            showDialog(
+                              context: context,
+                              builder: (context) {
+                                return AlertDialog(
+                                  title: Text('Change Password'),
+                                  content: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      TextField(
+                                        controller: passwordController,
+                                        decoration: InputDecoration(labelText: 'New Password'),
+                                        obscureText: true,
+                                      ),
+                                      TextField(
+                                        controller: confirmPasswordController,
+                                        decoration: InputDecoration(labelText: 'Confirm Password'),
+                                        obscureText: true,
+                                      ),
+                                    ],
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () {
+                                        onUpdatePassword();
+                                        Navigator.of(context).pop();
+                                      },
+                                      child: Text('Update'),
+                                    ),
+                                  ],
+                                );
                               },
-                              child: Text('Update'),
-                            ),
-                          ],
-                        );
-                      },
-                    );
-                  }, 
-                  child: Text('Update Password'),
-                )
-              ],
+                            );
+                          }, 
+                          style: ElevatedButton.styleFrom(
+                            minimumSize: Size(200, 45),
+                          ),
+                          child: Text('Update Password'),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
