@@ -48,17 +48,31 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
   }
 
   List<FlSpot> get _spots {
-    final sortedEntries =
-        _groupedByDay.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
+    final now = DateTime.now();
+    final sevenDaysAgo = now.subtract(Duration(days: 6));
 
-    return List.generate(sortedEntries.length, (index) {
-      return FlSpot(index.toDouble(), sortedEntries[index].value.toDouble());
+    final filteredEntries = _groupedByDay.entries.where((entry) {
+      final date = DateTime.parse(entry.key);
+      return date.isAfter(sevenDaysAgo.subtract(const Duration(days: 1))) && date.isBefore(now);
+    }).toList()
+      ..sort((a, b) => a.key.compareTo(b.key));
+
+    return List.generate(filteredEntries.length, (index) {
+      return FlSpot(index.toDouble(), filteredEntries[index].value.toDouble());
     });
   }
 
   List<String> get _xLabels {
-    final sortedKeys = _groupedByDay.keys.toList()..sort();
-    return sortedKeys.map((dateStr) {
+    final now = DateTime.now();
+    final sevenDaysAgo = now.subtract(Duration(days: 6));
+
+    final filteredKeys = _groupedByDay.keys.where((key) {
+      final date = DateTime.parse(key);
+      return date.isAfter(sevenDaysAgo.subtract(const Duration(days: 1))) && date.isBefore(now);
+    }).toList()
+      ..sort();
+
+    return filteredKeys.map((dateStr) {
       final date = DateTime.parse(dateStr);
       return DateFormat('dd/MM').format(date);
     }).toList();
@@ -130,7 +144,7 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
                               sideTitles: SideTitles(
                                 showTitles: true,
                                 reservedSize: 32,
-                                interval: 1,
+                                interval: 10,
                               ),
                             ),
                             topTitles: AxisTitles(

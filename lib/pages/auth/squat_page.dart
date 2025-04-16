@@ -1,6 +1,5 @@
 import 'package:fitclick/controllers/squat_controller.dart';
 import 'package:fitclick/pages/auth/score_counter_page.dart';
-import 'package:fitclick/controllers/pushup_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
