@@ -6,7 +6,7 @@ import 'package:fitclick/main.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RegistrationPage extends StatelessWidget {
-  RegistrationPage({super.key});
+  const RegistrationPage({super.key});
 
   @override
   Widget build(BuildContext context) {

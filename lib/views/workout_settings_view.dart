@@ -23,7 +23,15 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
   int stepsIndex = 0;
 
   List<int> getValidSteps() {
-    return List.generate(reps, (i) => i + 1).where((s) => reps % s == 0 && reps != s).toList();
+    // Get the divisors of the number of reps
+    if (reps <= 1) {
+      return [1];
+    }
+    final divisors = List.generate(reps, (i) => i + 1)
+      .where((s) => reps % s == 0 && reps != s)
+      .toList();
+    // If there are no divisors, return 1
+    return divisors.isEmpty ? [1] : divisors;
   }
 
   void _onSliderChange(Function setValue, double value) {

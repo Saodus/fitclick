@@ -57,7 +57,9 @@ class _CameraControllerState extends State<CameraControllerWidget> {
       final format = InputImageFormatValue.fromRawValue(cameraImage.format.raw);
       if (format == null || 
          (format != InputImageFormat.nv21 && 
-          format != InputImageFormat.yuv420)) return null;
+          format != InputImageFormat.yuv420)) {
+        return null;
+      }
           
       final bytes = _concatenatePlanes(cameraImage.planes);
       final width = cameraImage.width;

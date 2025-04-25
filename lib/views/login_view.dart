@@ -7,7 +7,7 @@ class LoginView extends StatelessWidget {
   final VoidCallback onLoginPressed;
   final VoidCallback onRegisterPressed;
 
-  LoginView({
+  const LoginView({
     super.key,
     required this.emailController,
     required this.passwordController,

@@ -6,7 +6,7 @@ class RegisterView extends StatelessWidget {
   final TextEditingController passwordController;
   final VoidCallback onRegisterPressed;
 
-  RegisterView({
+  const RegisterView({
     super.key,
     required this.emailController,
     required this.passwordController,

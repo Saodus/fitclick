@@ -11,7 +11,7 @@ class WorkoutModel {
     required this.workoutTypeId,
     required this.numberOfReps,
     DateTime? createdAt,
-  }) : this.createdAt = createdAt ?? DateTime.now();
+  }) : createdAt = createdAt ?? DateTime.now();
   
   factory WorkoutModel.fromJson(Map<String, dynamic> json) {
     return WorkoutModel(
