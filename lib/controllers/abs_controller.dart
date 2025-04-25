@@ -2,8 +2,9 @@ import 'dart:math';
 import 'package:fitclick/controllers/exercice_controller.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
-class AbsController {
-  int abs = 0;
+class AbsController implements ExerciseController {
+  @override
+  int count = 0;
   bool _isProcessing = false;
   bool _isDownPosition = false; 
 
