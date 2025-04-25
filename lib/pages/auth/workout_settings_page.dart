@@ -1,7 +1,5 @@
-import 'package:fitclick/pages/auth/abs_page.dart';
-import 'package:fitclick/pages/auth/pushup_page.dart';
-import 'package:fitclick/pages/auth/squat_page.dart';
 import 'package:fitclick/views/workout_settings_view.dart';
+import 'package:fitclick/pages/auth/exercice_page.dart';
 import 'package:flutter/material.dart';
 
 class WorkoutSettingsPage extends StatelessWidget {
@@ -14,21 +12,21 @@ class WorkoutSettingsPage extends StatelessWidget {
       case 'abs':
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (context) => AbsPage(cycle: cycle, reps: reps, steps: steps),
+            builder: (context) => ExercicePage(exercice: "abs", cycle: cycle, reps: reps, steps: steps),
           )
         );
         break;
       case 'pushups':
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (context) => PushupPage(cycle: cycle, reps: reps, steps: steps)
+            builder: (context) => ExercicePage(exercice: "pushups", cycle: cycle, reps: reps, steps: steps)
           )
         );
         break;
       case 'squats':
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (context) => SquatPage(cycle: cycle, reps: reps, steps: steps)
+            builder: (context) => ExercicePage(exercice: "squats", cycle: cycle, reps: reps, steps: steps)
           )
         );
         break;

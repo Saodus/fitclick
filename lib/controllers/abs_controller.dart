@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:fitclick/controllers/exercice_controller.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
 class AbsController {
@@ -88,13 +89,11 @@ class AbsController {
 
           if (_consecutiveBottomFrames >= _requiredConsecutiveFrames && !_isDownPosition) {
             _isDownPosition = true;
-            print('Position basse confirmée.');
           }
 
           if (_isDownPosition && _consecutiveTopFrames >= _requiredConsecutiveFrames) {
             _isDownPosition = false;
-            abs++;
-            print('Crunch détecté ! Total: $abs');
+            count++;
 
             _consecutiveBottomFrames = 0;
             _consecutiveTopFrames = 0;

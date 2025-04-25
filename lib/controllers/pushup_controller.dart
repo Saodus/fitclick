@@ -1,8 +1,10 @@
 import 'dart:math';
+import 'package:fitclick/controllers/exercice_controller.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
-class PushupController {
-  int pushups = 0;
+class PushupController implements ExerciseController {
+  @override
+  int count = 0;
   bool _isProcessing = false;
   bool _isDownPosition = false; 
 
@@ -60,8 +62,6 @@ class PushupController {
           final leftAngle = _calculateAngle(leftShoulder, leftElbow, leftWrist);
           final rightAngle = _calculateAngle(rightShoulder, rightElbow, rightWrist);
 
-          print('Angle coude gauche: ${leftAngle.toStringAsFixed(2)} rad, Angle coude droit: ${rightAngle.toStringAsFixed(2)} rad');
-
           bool isBottomPosition = (leftAngle < _bentThreshold && rightAngle < _bentThreshold);
           bool isTopPosition = (leftAngle > _extendedThreshold && rightAngle > _extendedThreshold);
 
@@ -79,13 +79,11 @@ class PushupController {
 
           if (_consecutiveBottomFrames >= _requiredConsecutiveFrames && !_isDownPosition) {
             _isDownPosition = true;
-            print('Position basse confirmée.');
           }
 
           if (_isDownPosition && _consecutiveTopFrames >= _requiredConsecutiveFrames) {
             _isDownPosition = false;
-            pushups++;
-            print('Pompe détectée ! Total: $pushups');
+            count++;
 
             _consecutiveBottomFrames = 0;
             _consecutiveTopFrames = 0;

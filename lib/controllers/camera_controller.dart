@@ -104,12 +104,7 @@ class _CameraControllerState extends State<CameraControllerWidget> {
     if (_controller.value.isInitialized) {
       try {
         if (_controller.value.isStreamingImages) {
-          _controller.stopImageStream().then((_) {
-            _controller.dispose();
-          }).catchError((e) {
-            print('Error stopping image stream: $e');
-            _controller.dispose();
-          });
+          stopImageStream();
         } else {
           _controller.dispose();
         }
@@ -119,6 +114,12 @@ class _CameraControllerState extends State<CameraControllerWidget> {
       }
     }
     super.dispose();
+  }
+
+  Future<void> stopImageStream() async {
+    if (_controller.value.isStreamingImages) {
+      await _controller.stopImageStream();
+    }
   }
 
   @override
