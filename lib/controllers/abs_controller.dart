@@ -12,10 +12,10 @@ class AbsController implements ExerciseController {
   int _consecutiveTopFrames = 0;
   final int _requiredConsecutiveFrames = 3;
 
-  final double _extendedThreshold = 2.3 ;
-  final double _bentThreshold = 2; 
+  final double _extendedThreshold = 2.3;
+  final double _bentThreshold = 1.8; 
 
-  final double tolerance = 10 * pi / 180;
+  final double tolerance = 12 * pi / 180;
 
   final PoseDetector poseDetector = PoseDetector(
     options: PoseDetectorOptions(),
@@ -63,8 +63,6 @@ class AbsController implements ExerciseController {
 
           final leftAngle = _calculateAngle(leftShoulder, leftHip, leftKnee);
           final rightAngle = _calculateAngle(rightShoulder, rightHip, rightKnee);
-
-          print('Angle hanche gauche: ${leftAngle.toStringAsFixed(2)} rad, Angle hanche droite: ${rightAngle.toStringAsFixed(2)} rad');
 
           bool isBottomPosition = (leftAngle > (_extendedThreshold - tolerance) &&
                                    leftAngle < (_extendedThreshold + tolerance) &&

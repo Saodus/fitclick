@@ -10,12 +10,14 @@ class ScoreCounterPage extends StatefulWidget {
   final String title;
   final int score;
   final Function(InputImage) processImage;
+  final Future<void> Function() save;
 
   const ScoreCounterPage({
     super.key, 
     required this.title, 
     required this.score, 
-    required this.processImage
+    required this.processImage,
+    required this.save
   });
 
   @override
@@ -26,13 +28,11 @@ class _ScoreCounterPageState extends State<ScoreCounterPage> {
   List<CameraDescription> cameras = [];
   bool _isLoading = true;
   CameraDescription? firstCamera;
-  late DateTime now;
 
   @override
   void initState() {
     super.initState();
     _initializeCamera();
-    now = DateTime.now();
   }
 
   Future<void> _initializeCamera() async {
@@ -67,22 +67,6 @@ class _ScoreCounterPageState extends State<ScoreCounterPage> {
       print('Erreur lors de l\'initialisation de la caméra: $e');
     }
   }
-
-  Future<void> _handleSave() async {
-    try {
-      await supabase.from('Reps').insert({
-        'workoutType': widget.title == 'Abs' ? 1 : widget.title == 'Pushups' ? 2 : 3,
-        'numberOfReps': widget.score,
-        'userId': supabase.auth.currentUser?.id,
-        'startedAt': now.toUtc().toIso8601String(),
-      });
-      if (mounted) {
-        Navigator.of(context).pop();
-      }
-    } catch (e) {
-      print('Erreur lors de l\'enregistrement du score...');
-    }
-  }
   
   @override
   Widget build(BuildContext context) {
@@ -93,7 +77,7 @@ class _ScoreCounterPageState extends State<ScoreCounterPage> {
       cameras: cameras,
       firstCamera: firstCamera,
       onProcessImage: widget.processImage,
-      onSavePressed: _handleSave,
+      onSavePressed: widget.save,
     );
   }
 }
