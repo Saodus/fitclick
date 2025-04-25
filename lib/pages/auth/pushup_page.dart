@@ -27,7 +27,7 @@ class _PushupPageState extends State<PushupPage> {
   @override
   Widget build(BuildContext context) {
     return ScoreCounterPage(
-      title: "Pushups",
+      title: 'pushups',
       score: _controller.pushups,
       processImage: processImage,
     );

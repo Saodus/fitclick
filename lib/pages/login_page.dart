@@ -1,9 +1,9 @@
-import 'package:fitclick/pages/auth/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fitclick/views/login_view.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:fitclick/main.dart';
 import 'package:fitclick/pages/register_page.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LoginPage extends StatelessWidget {
   LoginPage({super.key});
@@ -25,7 +25,9 @@ class LoginPage extends StatelessWidget {
           );
         } catch (e) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Login error: ${e.toString()}')),
+            SnackBar(content: Text(
+              '${AppLocalizations.of(context)!.loginError}: ${e.toString()}'
+            )),
           );
         }
       },

@@ -27,7 +27,7 @@ class _SquatPageState extends State<SquatPage> {
   @override
   Widget build(BuildContext context) {
     return ScoreCounterPage(
-      title: "Squats",
+      title: 'squats',
       score: _controller.squats,
       processImage: processImage,
     );

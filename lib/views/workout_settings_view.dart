@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class WorkoutSettingsView extends StatefulWidget {
   final String exercice;
@@ -41,7 +42,7 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
     stepsIndex = validSteps.indexOf(steps);
     return Scaffold(
       appBar: AppBar(
-        title: Text('Workout Settings'),
+        title: Text(AppLocalizations.of(context)!.workoutSettings),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -52,7 +53,9 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
               child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text("Cycles: $cycles", textAlign: TextAlign.center),
+                Text(
+                  '${AppLocalizations.of(context)!.cycles}: $cycles',
+                   textAlign: TextAlign.center),
                 Slider(
                 value: cycles.toDouble(),
                 min: 1,
@@ -62,7 +65,9 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
                 onChanged: (value) =>
                   _onSliderChange((v) => cycles = v, value),
                 ),
-                Text("Reps per Cycle: $reps", textAlign: TextAlign.center),
+                Text(
+                  '${AppLocalizations.of(context)!.repsPerCycle}: $reps',
+                   textAlign: TextAlign.center),
                 Slider(
                 value: reps.toDouble(),
                 min: 1,
@@ -72,7 +77,9 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
                 onChanged: (value) =>
                   _onSliderChange((v) => reps = v, value),
                 ),
-                Text("Steps per Rep: ${validSteps[stepsIndex]}", textAlign: TextAlign.center),
+                Text(
+                  '${AppLocalizations.of(context)!.stepsPerRep}: ${validSteps[stepsIndex]}',
+                   textAlign: TextAlign.center),
                 Slider(
                 value: stepsIndex.toDouble(),
                 min: 0,
@@ -83,8 +90,8 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
                   _onSliderChange((v) => steps = validSteps[v.toInt()], value),
                 ),
                 ElevatedButton(
-                onPressed: () => widget.onStart(cycles, reps, steps),
-                child: Text('Start Workout'),
+                  onPressed: () => widget.onStart(cycles, reps, steps),
+                child: Text(AppLocalizations.of(context)!.startWorkout),
                 ),
               ],
               ),

@@ -7,6 +7,7 @@ import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:fitclick/pages/login_page.dart';
 import 'package:fitclick/pages/auth/user_page.dart';
 import 'package:fitclick/main.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -57,10 +58,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         return;
       }
     } catch (e) {
-      print('Error loading user data: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error loading user data')),
+          SnackBar(content: Text(AppLocalizations.of(context)!.errorLoadingUserData)),
         );
       }
     } finally {
@@ -79,10 +79,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
-  List<Widget> _buildScreens() {
+  List<Widget> _buildScreens(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return [
-      WorkoutsView(authController: _authController, type: 'Exercices'),
-      WorkoutsView(authController: _authController, type: 'Statistics'),
+      WorkoutsView(authController: _authController, type: loc.workouts),
+      WorkoutsView(authController: _authController, type: loc.stats),
       const UserPage(),
     ];
   }
@@ -101,7 +102,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       return LoginPage();
     }
 
-    final screens = _buildScreens();
+    final screens = _buildScreens(context);
     
     return WillPopScope(
       onWillPop: () async {

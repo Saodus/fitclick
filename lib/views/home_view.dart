@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:fitclick/models/user_model.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomeView extends StatelessWidget {
   final UserModel? currentUser;
@@ -18,23 +19,24 @@ class HomeView extends StatelessWidget {
     required this.onExercisePressed,
   });
 
-  List<PersistentBottomNavBarItem> _navBarItems() {
+  List<PersistentBottomNavBarItem> _navBarItems(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return [
       PersistentBottomNavBarItem(
         icon: Icon(Icons.fitness_center),
-        title: "Workouts",
+        title: loc.workouts,
         activeColorPrimary: Colors.blue,
         inactiveColorPrimary: Colors.grey,
       ),
       PersistentBottomNavBarItem(
         icon: Icon(Icons.auto_graph_outlined),
-        title: "Stats",
+        title: loc.stats,
         activeColorPrimary: Colors.blue,
         inactiveColorPrimary: Colors.grey,
       ),
       PersistentBottomNavBarItem(
         icon: Icon(Icons.person),
-        title: "Profile",
+        title: loc.profile,
         activeColorPrimary: Colors.blue,
         inactiveColorPrimary: Colors.grey,
       ),
@@ -47,7 +49,7 @@ class HomeView extends StatelessWidget {
       context,
       controller: controller,
       screens: screens,
-      items: _navBarItems(),
+      items: _navBarItems(context),
       backgroundColor: Colors.white,
       hideNavigationBarWhenKeyboardAppears: true,
       navBarStyle: NavBarStyle.style3,

@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:fitclick/models/user_model.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class UserView extends StatelessWidget {
   final UserModel? user;
@@ -30,10 +31,11 @@ class UserView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Profile'),
+        title: Text(AppLocalizations.of(context)!.profile),
         actions: [
           IconButton(
             icon: Icon(Icons.logout),
+            tooltip: AppLocalizations.of(context)!.logout,
             onPressed: isSigningOut ? null : onSignOut,
           )
         ],
@@ -55,8 +57,8 @@ class UserView extends StatelessWidget {
                   TextField(
                     controller: emailController,
                     decoration: InputDecoration(
-                      labelText: user?.email ??'Email',
-                      hintText: user?.email ?? 'Enter your email',
+                      labelText: user?.email ?? AppLocalizations.of(context)!.email,
+                      hintText: user?.email ?? AppLocalizations.of(context)!.enterYourEmail,
                     ),
                     style: TextStyle(fontSize: 18),
                   ),
@@ -73,7 +75,7 @@ class UserView extends StatelessWidget {
                           style: ElevatedButton.styleFrom(
                             minimumSize: Size(200, 45),
                           ),
-                          child: Text('Update Email'),
+                          child: Text(AppLocalizations.of(context)!.updateEmail),
                         ),
                         SizedBox(height: 16),
                         ElevatedButton(
@@ -83,18 +85,18 @@ class UserView extends StatelessWidget {
                               context: context,
                               builder: (context) {
                                 return AlertDialog(
-                                  title: Text('Change Password'),
+                                  title: Text(AppLocalizations.of(context)!.changePassword),
                                   content: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       TextField(
                                         controller: passwordController,
-                                        decoration: InputDecoration(labelText: 'New Password'),
+                                        decoration: InputDecoration(labelText: AppLocalizations.of(context)!.newPassword),
                                         obscureText: true,
                                       ),
                                       TextField(
                                         controller: confirmPasswordController,
-                                        decoration: InputDecoration(labelText: 'Confirm Password'),
+                                        decoration: InputDecoration(labelText: AppLocalizations.of(context)!.confirmPassword),
                                         obscureText: true,
                                       ),
                                     ],
@@ -105,7 +107,7 @@ class UserView extends StatelessWidget {
                                         onUpdatePassword();
                                         Navigator.of(context).pop();
                                       },
-                                      child: Text('Update'),
+                                      child: Text(AppLocalizations.of(context)!.update),
                                     ),
                                   ],
                                 );
@@ -115,7 +117,7 @@ class UserView extends StatelessWidget {
                           style: ElevatedButton.styleFrom(
                             minimumSize: Size(200, 45),
                           ),
-                          child: Text('Update Password'),
+                          child: Text(AppLocalizations.of(context)!.updatePassword),
                         ),
                       ],
                     ),

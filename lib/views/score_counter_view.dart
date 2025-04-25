@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
 import 'package:fitclick/controllers/camera_controller.dart';
 import 'package:google_mlkit_commons/google_mlkit_commons.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ScoreCounterView extends StatelessWidget {
   final String title;
@@ -25,9 +26,16 @@ class ScoreCounterView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(title),
+        title: Text(
+          title.toLowerCase() == 'abs'
+            ? loc.exercise_abdominal
+            : title.toLowerCase() == 'pushups'
+              ? loc.exercise_pushups
+              : loc.exercise_squats
+        ),
       ),
       body: isLoading
         ? const Center(
@@ -71,7 +79,7 @@ class ScoreCounterView extends StatelessWidget {
                   ),
                   TextButton.icon(
                     icon: const Icon(Icons.save),
-                    label: const Text('Save score'),
+                    label: Text(loc.saveScore),
                     onPressed: onSavePressed,
                   ),
                 ],

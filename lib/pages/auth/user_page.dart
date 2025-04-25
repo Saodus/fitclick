@@ -3,6 +3,7 @@ import 'package:fitclick/views/user_view.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:fitclick/models/user_model.dart';
 import 'package:fitclick/main.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class UserPage extends StatefulWidget {
   const UserPage({super.key});
@@ -66,7 +67,9 @@ class _UserPageState extends State<UserPage> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error signing out: $e')),
+          SnackBar(content: Text(
+            '${AppLocalizations.of(context)!.errorSigningOut}: $e'
+          )),
         );
       }
     } finally {
@@ -81,7 +84,7 @@ class _UserPageState extends State<UserPage> {
   Future<void> _updateEmail() async {
     if (_emailController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Veuillez saisir une adresse email')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.pleaseEnterEmail)),
       );
       return;
     }
@@ -89,7 +92,7 @@ class _UserPageState extends State<UserPage> {
     final emailRegExp = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
     if (!emailRegExp.hasMatch(_emailController.text.trim())) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Veuillez saisir une adresse email valide')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.pleaseEnterValidEmail)),
       );
       return;
     }
@@ -97,12 +100,14 @@ class _UserPageState extends State<UserPage> {
     try {
       await _authController.updateEmail(_emailController.text.trim());
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Email updated successfully')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.emailUpdated)),
       );
       _emailController.clear();
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error updating email: $e')),
+        SnackBar(content: Text(
+          '${AppLocalizations.of(context)!.errorUpdatingEmail}: $e'
+        )),
       );
     }
   }
@@ -111,11 +116,13 @@ class _UserPageState extends State<UserPage> {
     try {
       await _authController.updatePassword(_passwordController.text, _confirmPasswordController.text);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Password updated successfully')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.passwordUpdated)),
       );
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error updating password: $e')),
+        SnackBar(content: Text(
+          '${AppLocalizations.of(context)!.errorUpdatingPassword}: $e'
+        )),
       );
     }
   }

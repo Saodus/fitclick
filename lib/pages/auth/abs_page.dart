@@ -2,6 +2,7 @@ import 'package:fitclick/pages/auth/score_counter_page.dart';
 import 'package:fitclick/controllers/abs_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AbsPage extends StatefulWidget {
   final int cycle;
@@ -27,7 +28,7 @@ class _AbsPageState extends State<AbsPage> {
   @override
   Widget build(BuildContext context) {
     return ScoreCounterPage(
-      title: "Abs",
+      title: 'abs', 
       score: _controller.abs,
       processImage: processImage,
     );

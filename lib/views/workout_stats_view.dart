@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class WorkoutStatsView extends StatefulWidget {
   final String exercice;
@@ -37,9 +38,11 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
     Map<String, int> result = {};
     final dateFormatter = DateFormat('yyyy-MM-dd');
     for (var session in widget.sessions) {
-      final date = dateFormatter.format(DateTime.parse(session['startedAt']));
-      result[date] =
-          (result[date] ?? 0) + ((session['numberOfReps'] ?? 0) as int);
+      final startedAtStr = session['startedAt'] as String?;
+      if (startedAtStr == null) continue;
+      final date = dateFormatter.format(DateTime.parse(startedAtStr));
+      final reps = (session['numberOfReps'] as int?) ?? 0;
+      result[date] = (result[date] ?? 0) + reps;
     }
 
     setState(() {
@@ -80,17 +83,21 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
 
   @override
   Widget build(BuildContext context) {
-    final sortedSessions = [...widget.sessions]
+    final loc = AppLocalizations.of(context)!;
+    final sortedSessions = widget.sessions
+        .where((s) => s['startedAt'] != null && s['endedAt'] != null)
+        .toList()
       ..sort((a, b) => DateTime.parse(b['startedAt']).compareTo(DateTime.parse(a['startedAt'])));
     return Scaffold(
       appBar: AppBar(
-        title: Text("${widget.exercice} stats"),
+        title: Text(
+          '${widget.exercice == 'abs' ? loc.exercise_abdominal : widget.exercice == 'pushups' ? loc.exercise_pushups : loc.exercise_squats} ${loc.stats}'
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child:
-            _groupedByDay.isEmpty
-                ? Center(child: Text("Aucune donnée disponible"))
+        child: _groupedByDay.isEmpty
+                ? Center(child: Text(loc.no_data))
                 : Column(
                   children: [
                     SizedBox(
@@ -183,13 +190,13 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: ListTile(
-                              title: Text("Date : $formattedDate"),
+                              title: Text('${loc.date} : $formattedDate'),
                               subtitle: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text("Répétitions : $reps"),
+                                  Text('${loc.reps} : $reps'),
                                   Text(
-                                    "Durée : ${duration.inMinutes} min ${duration.inSeconds % 60} sec",
+                                    '${loc.duration} : ${duration.inMinutes} ${loc.minutes} ${duration.inSeconds % 60} ${loc.seconds}',
                                   ),
                                 ],
                               ),

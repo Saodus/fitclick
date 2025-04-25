@@ -3,6 +3,7 @@ import 'package:fitclick/pages/auth/workout_settings_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fitclick/models/exercise_model.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class WorkoutsView extends StatefulWidget {
   final AuthController authController;
@@ -19,15 +20,17 @@ class _WorkoutsViewState extends State<WorkoutsView> {
   bool isLoading = false;
 
   Widget _buildExerciseCard(ExerciseModel exercise, double cardHeight) {
+    final loc = AppLocalizations.of(context)!;
     return InkWell(
       onTap: () {
+        final loc = AppLocalizations.of(context)!;
         Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (context) => (exercise.type == 'abs' || exercise.type == 'pushups' || exercise.type == 'squats') && widget.type=="Exercices"
+          builder: (context) => (exercise.type == 'abs' || exercise.type == 'pushups' || exercise.type == 'squats') && widget.type == loc.workouts
             ? WorkoutSettingsPage(exercice: exercise.type) 
-              : (exercise.type == 'abs' || exercise.type == 'pushups' || exercise.type == 'squats') && widget.type=="Statistics"
-              ? WorkoutStatsPage(exercice: exercise.type) :
-                throw UnimplementedError('Exercise type ${exercise.type} not implemented'),
+              : (exercise.type == 'abs' || exercise.type == 'pushups' || exercise.type == 'squats') && widget.type == loc.stats
+              ? WorkoutStatsPage(exercice: exercise.type)
+              : throw UnimplementedError('Exercise type ${exercise.type} not implemented'),
         ),
       );
       },
@@ -56,7 +59,11 @@ class _WorkoutsViewState extends State<WorkoutsView> {
                 Expanded(
                   flex: 3,
                   child: Text(
-                    exercise.title,
+                    exercise.type == 'abs'
+                      ? loc.exercise_abdominal
+                      : exercise.type == 'pushups'
+                        ? loc.exercise_pushups
+                        : loc.exercise_squats,
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w500,

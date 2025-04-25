@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fitclick/views/register_view.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:fitclick/main.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RegistrationPage extends StatelessWidget {
   RegistrationPage({super.key});
@@ -23,7 +24,7 @@ class RegistrationPage extends StatelessWidget {
             password: passwordController.text,
           );
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('User registered successfully')),
+            SnackBar(content: Text(AppLocalizations.of(context)!.userRegistered)),
           );
           Navigator.of(context).pushAndRemoveUntil(
             MaterialPageRoute(builder: (context) => HomePage()),
@@ -31,7 +32,9 @@ class RegistrationPage extends StatelessWidget {
           );
         } catch (e) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Registration error: ${e.toString()}')),
+            SnackBar(content: Text(
+              '${AppLocalizations.of(context)!.registrationError}: ${e.toString()}'
+            )),
           );
         }
       },
