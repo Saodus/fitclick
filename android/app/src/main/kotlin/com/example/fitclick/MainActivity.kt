@@ -1,4 +1,4 @@
-package com.example.fitclick
+package ch.hearc.fitclick
 
 import io.flutter.embedding.android.FlutterActivity
 
