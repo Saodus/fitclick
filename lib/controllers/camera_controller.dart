@@ -48,6 +48,7 @@ class _CameraControllerState extends State<CameraControllerWidget> {
     }
   }
 
+  // Convert CameraImage to InputImage (as ML Kit requires InputImage)
   InputImage? _convertCameraImageToInputImage(CameraImage cameraImage) {
     final rotation = InputImageRotationValue.fromRawValue(widget.camera.sensorOrientation);
     if (rotation == null) return null;
