@@ -16,33 +16,44 @@ class _WorkoutStatsPageState extends State<WorkoutStatsPage> {
   @override
   void initState() {
     super.initState();
-     _loadWorkoutStats();
+    _loadWorkoutStats();
   }
+
   Future<void> _loadWorkoutStats() async {
-    final formattedExercice = widget.exercice[0].toUpperCase() + widget.exercice.substring(1);
-    final workoutTypeResult = await supabase
-      .from('WorkoutType')
-      .select('id')
-      .eq('title', formattedExercice)
-      .single();
+    final formattedExercice =
+        widget.exercice[0].toUpperCase() + widget.exercice.substring(1);
+    final workoutTypeResult =
+        await supabase
+            .from('WorkoutType')
+            .select('id')
+            .eq('title', formattedExercice)
+            .single();
 
     final workoutTypeId = workoutTypeResult['id'];
 
     final response = await supabase
-      .from('Reps')
-      .select('*, workoutType(title)')
-      .eq('workoutType', workoutTypeId);
+        .from('Reps')
+        .select('*, workoutType(title)')
+        .eq('workoutType', workoutTypeId);
 
     setState(() {
       workoutStats = response;
     });
   }
 
+  Future<void> _deleteHandler(int id) async {
+    final response = await supabase.from('Reps').delete().eq('id', id);
+    if (response.error == null) {
+      setState(() {
+        workoutStats.removeWhere((element) => element['id'] == id);
+      });
+    } else {
+      print('Error deleting workout: ${response.error!.message}');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return WorkoutStatsView(
-      exercice: widget.exercice,
-      sessions: workoutStats,
-    );
+    return WorkoutStatsView(exercice: widget.exercice, sessions: workoutStats, deleteHandler: _deleteHandler);
   }
 }

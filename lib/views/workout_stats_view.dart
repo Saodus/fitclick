@@ -6,11 +6,13 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class WorkoutStatsView extends StatefulWidget {
   final String exercice;
   final List<dynamic> sessions;
+  final Future<void> Function(int id) deleteHandler;
 
   const WorkoutStatsView({
     super.key,
     required this.exercice,
     required this.sessions,
+    required this.deleteHandler,
   });
 
   @override
@@ -54,11 +56,15 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
     final now = DateTime.now();
     final sevenDaysAgo = now.subtract(Duration(days: 6));
 
-    final filteredEntries = _groupedByDay.entries.where((entry) {
-      final date = DateTime.parse(entry.key);
-      return date.isAfter(sevenDaysAgo.subtract(const Duration(days: 1))) && date.isBefore(now);
-    }).toList()
-      ..sort((a, b) => a.key.compareTo(b.key));
+    final filteredEntries =
+        _groupedByDay.entries.where((entry) {
+            final date = DateTime.parse(entry.key);
+            return date.isAfter(
+                  sevenDaysAgo.subtract(const Duration(days: 1)),
+                ) &&
+                date.isBefore(now);
+          }).toList()
+          ..sort((a, b) => a.key.compareTo(b.key));
 
     return List.generate(filteredEntries.length, (index) {
       return FlSpot(index.toDouble(), filteredEntries[index].value.toDouble());
@@ -69,11 +75,15 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
     final now = DateTime.now();
     final sevenDaysAgo = now.subtract(Duration(days: 6));
 
-    final filteredKeys = _groupedByDay.keys.where((key) {
-      final date = DateTime.parse(key);
-      return date.isAfter(sevenDaysAgo.subtract(const Duration(days: 1))) && date.isBefore(now);
-    }).toList()
-      ..sort();
+    final filteredKeys =
+        _groupedByDay.keys.where((key) {
+            final date = DateTime.parse(key);
+            return date.isAfter(
+                  sevenDaysAgo.subtract(const Duration(days: 1)),
+                ) &&
+                date.isBefore(now);
+          }).toList()
+          ..sort();
 
     return filteredKeys.map((dateStr) {
       final date = DateTime.parse(dateStr);
@@ -84,19 +94,29 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final sortedSessions = widget.sessions
-        .where((s) => s['startedAt'] != null && s['endedAt'] != null)
-        .toList()
-      ..sort((a, b) => DateTime.parse(b['startedAt']).compareTo(DateTime.parse(a['startedAt'])));
+    final sortedSessions =
+        widget.sessions
+            .where((s) => s['startedAt'] != null && s['endedAt'] != null)
+            .toList()
+          ..sort(
+            (a, b) => DateTime.parse(
+              b['startedAt'],
+            ).compareTo(DateTime.parse(a['startedAt'])),
+          );
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          '${widget.exercice == 'abs' ? loc.exercise_abdominal : widget.exercice == 'pushups' ? loc.exercise_pushups : loc.exercise_squats} ${loc.stats}'
+          '${widget.exercice == 'abs'
+              ? loc.exercise_abdominal
+              : widget.exercice == 'pushups'
+              ? loc.exercise_pushups
+              : loc.exercise_squats} ${loc.stats}',
         ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: _groupedByDay.isEmpty
+        child:
+            _groupedByDay.isEmpty
                 ? Center(child: Text(loc.no_data))
                 : Column(
                   children: [
@@ -199,6 +219,14 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
                                     '${loc.duration} : ${duration.inMinutes} ${loc.minutes} ${duration.inSeconds % 60} ${loc.seconds}',
                                   ),
                                 ],
+                              ),
+                              trailing: IconButton(
+                                icon: const Icon(Icons.delete, color: Colors.red),
+                                onPressed: () {
+                                  final id = session['id'] as int;
+                                  widget.deleteHandler(id);
+                                },
+                                tooltip: 'Supprimer',
                               ),
                             ),
                           );
