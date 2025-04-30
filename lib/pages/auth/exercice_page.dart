@@ -75,7 +75,7 @@ class _ExercicePageState extends State<ExercicePage> {
     try {
       _controller.dispose();
       await supabase.from('Reps').insert({
-        'workoutType': widget.exercice == 'abs' ? 1 : widget.exercice == 'pushups' ? 2 : 3,
+        'workoutType': widget.exercice == 'crunches' ? 1 : widget.exercice == 'pushups' ? 2 : 3,
         'numberOfReps': _controller.count,
         'userId': supabase.auth.currentUser?.id,
         'startedAt': now.toUtc().toIso8601String(),
@@ -91,7 +91,7 @@ class _ExercicePageState extends State<ExercicePage> {
   @override
   Widget build(BuildContext context) {
     return ScoreCounterPage(
-      title: widget.exercice == 'abs' ? 'Abdos' : widget.exercice == 'pushups' ? 'Pompes' : 'Squats',
+      title: widget.exercice,
       score: _controller.count,
       processImage: processImage,
       save: _save,
