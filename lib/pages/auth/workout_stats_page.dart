@@ -42,13 +42,11 @@ class _WorkoutStatsPageState extends State<WorkoutStatsPage> {
   }
 
   Future<void> _deleteHandler(int id) async {
-    final response = await supabase.from('Reps').delete().eq('id', id);
-    if (response.error == null) {
-      setState(() {
-        workoutStats.removeWhere((element) => element['id'] == id);
-      });
-    } else {
-      print('Error deleting workout: ${response.error!.message}');
+    try {
+      await supabase.from('Reps').delete().eq('id', id);
+      await _loadWorkoutStats();
+    } catch (e) {
+      print('Error deleting workout: $e');
     }
   }
 

@@ -22,20 +22,6 @@ class WorkoutStatsView extends StatefulWidget {
 class _WorkoutStatsViewState extends State<WorkoutStatsView> {
   Map<String, int> _groupedByDay = {};
 
-  @override
-  void initState() {
-    super.initState();
-    _groupSessionsByDate();
-  }
-
-  @override
-  void didUpdateWidget(covariant WorkoutStatsView oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.sessions != widget.sessions) {
-      _groupSessionsByDate();
-    }
-  }
-
   void _groupSessionsByDate() {
     Map<String, int> result = {};
     final dateFormatter = DateFormat('yyyy-MM-dd');
@@ -93,6 +79,7 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
 
   @override
   Widget build(BuildContext context) {
+    _groupSessionsByDate();
     final loc = AppLocalizations.of(context)!;
     final sortedSessions =
         widget.sessions
