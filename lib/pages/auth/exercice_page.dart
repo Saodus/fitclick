@@ -30,7 +30,7 @@ class _ExercicePageState extends State<ExercicePage> {
   void initState() {
     super.initState();
     now = DateTime.now();
-    if (widget.exercice == "abs")
+    if (widget.exercice == "crunches")
     {
       _controller = AbsController();
     } 
@@ -91,7 +91,7 @@ class _ExercicePageState extends State<ExercicePage> {
   @override
   Widget build(BuildContext context) {
     return ScoreCounterPage(
-      title: widget.exercice,
+      title: widget.exercice == 'abs' ? 'Abdos' : widget.exercice == 'pushups' ? 'Pompes' : 'Squats',
       score: _controller.count,
       processImage: processImage,
       save: _save,

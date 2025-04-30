@@ -12,7 +12,7 @@ class WorkoutSettingsPage extends StatelessWidget {
       case 'abs':
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (context) => ExercicePage(exercice: "abs", sets: sets, reps: reps, steps: steps),
+            builder: (context) => ExercicePage(exercice: "crunches", sets: sets, reps: reps, steps: steps),
           )
         );
         break;

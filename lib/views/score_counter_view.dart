@@ -38,16 +38,16 @@ class _ScoreCounterViewState extends State<ScoreCounterView> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          widget.title.toLowerCase() == 'abs'
-            ? loc.exercise_abdominal
-            : widget.title.toLowerCase() == 'pushups'
+          widget.title.toLowerCase() == 'crunches'
+              ? loc.exercise_abdominal
+              : widget.title.toLowerCase() == 'pushups'
               ? loc.exercise_pushups
-              : loc.exercise_squats
+              : loc.exercise_squats,
         ),
         actions: [
           IconButton(
             icon: Icon(
-              _cameraVisible ? Icons.visibility_off : Icons.visibility
+              _cameraVisible ? Icons.visibility_off : Icons.visibility,
             ),
             onPressed: () {
               setState(() {
@@ -57,50 +57,57 @@ class _ScoreCounterViewState extends State<ScoreCounterView> {
           ),
         ],
       ),
-      body: widget.isLoading
-        ? const Center(child: CircularProgressIndicator())
-        : Stack(
-            fit: StackFit.expand,
-            children: [
-              Container(color: Theme.of(context).scaffoldBackgroundColor),
+      body:
+          widget.isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : Stack(
+                fit: StackFit.expand,
+                children: [
+                  Container(color: Theme.of(context).scaffoldBackgroundColor),
 
-              if (widget.cameras.isNotEmpty && widget.firstCamera != null)
-                AnimatedOpacity(
-                  opacity: _cameraVisible ? 1.0 : 0.0,
-                  duration: const Duration(milliseconds: 300),
-                  child: CameraControllerWidget(
-                    camera: widget.firstCamera!,
-                    onImage: widget.onProcessImage,
+                  if (widget.cameras.isNotEmpty && widget.firstCamera != null)
+                    AnimatedOpacity(
+                      opacity: _cameraVisible ? 1.0 : 0.0,
+                      duration: const Duration(milliseconds: 300),
+                      child: CameraControllerWidget(
+                        camera: widget.firstCamera!,
+                        onImage: widget.onProcessImage,
+                      ),
+                    ),
+
+                  Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          widget.title.toLowerCase() == 'crunches'
+                              ? loc.exercise_abdominal
+                              : widget.title.toLowerCase() == 'pushups'
+                              ? loc.exercise_pushups
+                              : loc.exercise_squats,
+                          style: const TextStyle(
+                            fontSize: 32,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Text(
+                          '${widget.score}',
+                          style: const TextStyle(
+                            fontSize: 72,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        TextButton.icon(
+                          icon: const Icon(Icons.save),
+                          label: Text(loc.saveScore),
+                          onPressed: widget.onSavePressed,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-
-              Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      widget.title,
-                      style: const TextStyle(
-                        fontSize: 32, fontWeight: FontWeight.bold
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Text(
-                      '${widget.score}',
-                      style: const TextStyle(
-                        fontSize: 72, fontWeight: FontWeight.bold
-                      ),
-                    ),
-                    TextButton.icon(
-                      icon: const Icon(Icons.save),
-                      label: Text(loc.saveScore),
-                      onPressed: widget.onSavePressed,
-                    ),
-                  ],
-                ),
+                ],
               ),
-            ],
-          ),
     );
   }
 }
