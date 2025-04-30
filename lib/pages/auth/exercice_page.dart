@@ -9,12 +9,12 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
 class ExercicePage extends StatefulWidget {
-  final int cycle;
+  final int sets;
   final int reps;
   final int steps;
   final String exercice;
 
-  const ExercicePage({super.key, required this.exercice, required this.cycle, required this.reps, required this.steps});
+  const ExercicePage({super.key, required this.exercice, required this.sets, required this.reps, required this.steps});
 
   @override
   State<ExercicePage> createState() => _ExercicePageState();
@@ -63,7 +63,7 @@ class _ExercicePageState extends State<ExercicePage> {
         _playBeep(newCount);
         _previousCount = newCount;
       }
-      if (newCount >= widget.cycle * widget.reps && !_didSave) {
+      if (newCount >= widget.sets * widget.reps && !_didSave) {
         _didSave = true;
         _save();
       }

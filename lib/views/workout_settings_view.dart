@@ -4,7 +4,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class WorkoutSettingsView extends StatefulWidget {
   final String exercice;
-  final Function(int cycle, int reps, int steps) onStart;
+  final Function(int sets, int reps, int steps) onStart;
 
   const WorkoutSettingsView({
     super.key,
@@ -16,7 +16,7 @@ class WorkoutSettingsView extends StatefulWidget {
   State<WorkoutSettingsView> createState() => _WorkoutSettingsViewState();
 }
 class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
-  int cycles = 3;
+  int sets = 3;
   int reps = 10;
   int steps = 5;
 
@@ -62,19 +62,19 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  '${AppLocalizations.of(context)!.cycles}: $cycles',
+                  '${AppLocalizations.of(context)!.sets}: $sets',
                    textAlign: TextAlign.center),
                 Slider(
-                value: cycles.toDouble(),
+                value: sets.toDouble(),
                 min: 1,
                 max: 10,
                 divisions: 9,
-                label: '$cycles',
+                label: '$sets',
                 onChanged: (value) =>
-                  _onSliderChange((v) => cycles = v, value),
+                  _onSliderChange((v) => sets = v, value),
                 ),
                 Text(
-                  '${AppLocalizations.of(context)!.repsPerCycle}: $reps',
+                  '${AppLocalizations.of(context)!.repsPerSets}: $reps',
                    textAlign: TextAlign.center),
                 Slider(
                 value: reps.toDouble(),
@@ -98,7 +98,7 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
                   _onSliderChange((v) => steps = validSteps[v.toInt()], value),
                 ),
                 ElevatedButton(
-                  onPressed: () => widget.onStart(cycles, reps, steps),
+                  onPressed: () => widget.onStart(sets, reps, steps),
                 child: Text(AppLocalizations.of(context)!.startWorkout),
                 ),
               ],

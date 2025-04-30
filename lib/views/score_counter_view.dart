@@ -4,7 +4,7 @@ import 'package:fitclick/controllers/camera_controller.dart';
 import 'package:google_mlkit_commons/google_mlkit_commons.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class ScoreCounterView extends StatelessWidget {
+class ScoreCounterView extends StatefulWidget {
   final String title;
   final int score;
   final bool isLoading;
@@ -25,68 +25,82 @@ class ScoreCounterView extends StatelessWidget {
   });
 
   @override
+  _ScoreCounterViewState createState() => _ScoreCounterViewState();
+}
+
+class _ScoreCounterViewState extends State<ScoreCounterView> {
+  bool _cameraVisible = false;
+
+  @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          title.toLowerCase() == 'abs'
+          widget.title.toLowerCase() == 'abs'
             ? loc.exercise_abdominal
-            : title.toLowerCase() == 'pushups'
+            : widget.title.toLowerCase() == 'pushups'
               ? loc.exercise_pushups
               : loc.exercise_squats
         ),
-      ),
-      body: isLoading
-        ? const Center(
-            child: CircularProgressIndicator(),
-          )
-        : Stack(
-          fit: StackFit.expand,
-          children: [
-            Container(
-              color: Theme.of(context).scaffoldBackgroundColor,
+        actions: [
+          IconButton(
+            icon: Icon(
+              _cameraVisible ? Icons.visibility_off : Icons.visibility
             ),
-            if (cameras.isNotEmpty && firstCamera != null) Opacity(
-              opacity: 1,
-              child: SizedBox(
-                width: 1,
-                height: 1,
-                child: CameraControllerWidget(
-                  camera: firstCamera!,
-                  onImage: onProcessImage,
+            onPressed: () {
+              setState(() {
+                _cameraVisible = !_cameraVisible;
+              });
+            },
+          ),
+        ],
+      ),
+      body: widget.isLoading
+        ? const Center(child: CircularProgressIndicator())
+        : Stack(
+            fit: StackFit.expand,
+            children: [
+              Container(color: Theme.of(context).scaffoldBackgroundColor),
+
+              if (widget.cameras.isNotEmpty && widget.firstCamera != null)
+                AnimatedOpacity(
+                  opacity: _cameraVisible ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 300),
+                  child: CameraControllerWidget(
+                    camera: widget.firstCamera!,
+                    onImage: widget.onProcessImage,
+                  ),
+                ),
+
+              Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      widget.title,
+                      style: const TextStyle(
+                        fontSize: 32, fontWeight: FontWeight.bold
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      '${widget.score}',
+                      style: const TextStyle(
+                        fontSize: 72, fontWeight: FontWeight.bold
+                      ),
+                    ),
+                    TextButton.icon(
+                      icon: const Icon(Icons.save),
+                      label: Text(loc.saveScore),
+                      onPressed: widget.onSavePressed,
+                    ),
+                  ],
                 ),
               ),
-            ),
-            Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    '$score',
-                    style: const TextStyle(
-                      fontSize: 72,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  TextButton.icon(
-                    icon: const Icon(Icons.save),
-                    label: Text(loc.saveScore),
-                    onPressed: onSavePressed,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+            ],
+          ),
     );
   }
 }

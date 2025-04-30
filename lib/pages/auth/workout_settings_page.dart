@@ -7,26 +7,26 @@ class WorkoutSettingsPage extends StatelessWidget {
 
   const WorkoutSettingsPage({super.key, required this.exercice});
   
-  void startSession(BuildContext context, int cycle, int reps, int steps) {
+  void startSession(BuildContext context, int sets, int reps, int steps) {
     switch (exercice) {
       case 'abs':
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (context) => ExercicePage(exercice: "abs", cycle: cycle, reps: reps, steps: steps),
+            builder: (context) => ExercicePage(exercice: "abs", sets: sets, reps: reps, steps: steps),
           )
         );
         break;
       case 'pushups':
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (context) => ExercicePage(exercice: "pushups", cycle: cycle, reps: reps, steps: steps)
+            builder: (context) => ExercicePage(exercice: "pushups", sets: sets, reps: reps, steps: steps)
           )
         );
         break;
       case 'squats':
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (context) => ExercicePage(exercice: "squats", cycle: cycle, reps: reps, steps: steps)
+            builder: (context) => ExercicePage(exercice: "squats", sets: sets, reps: reps, steps: steps)
           )
         );
         break;
@@ -40,7 +40,7 @@ class WorkoutSettingsPage extends StatelessWidget {
 
     return WorkoutSettingsView(
       exercice: exercice,
-      onStart: (cycle, reps, steps) => startSession(context, cycle, reps, steps),
+      onStart: (sets, reps, steps) => startSession(context, sets, reps, steps),
     );
   }
 }
