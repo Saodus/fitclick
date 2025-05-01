@@ -5,6 +5,7 @@ import 'package:fitclick/models/exercise_model.dart';
 import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// WorkoutsView is the view that displays the list of workouts with their images and names.
 class WorkoutsView extends StatefulWidget {
   final AuthController authController;
   final String type;
@@ -15,10 +16,12 @@ class WorkoutsView extends StatefulWidget {
   _WorkoutsViewState createState() => _WorkoutsViewState();
 }
 
+/// The state class for [WorkoutsView].
 class _WorkoutsViewState extends State<WorkoutsView> {
   final List<ExerciseModel> exercises = ExerciseModel.getDefaultExercises();
   bool isLoading = false;
 
+  // Function to build the exercise card based on the given exercise and the card height
   Widget _buildExerciseCard(ExerciseModel exercise, double cardHeight) {
     final loc = AppLocalizations.of(context)!;
     return InkWell(

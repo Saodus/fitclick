@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:fitclick/models/user_model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// UserView is the view that contains the user's profile information and allows
+/// the user to update their email and password. It also provides a sign-out button.
 class UserView extends StatelessWidget {
   final UserModel? user;
   final bool isSigningOut;

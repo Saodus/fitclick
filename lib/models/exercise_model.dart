@@ -1,3 +1,5 @@
+/// The ExerciseModel class, which represents an exercise
+/// with its properties such as id, title, imagePath, and type.
 class ExerciseModel {
   final int id;
   final String title;

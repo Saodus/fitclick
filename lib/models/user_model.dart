@@ -1,5 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+/// The UserModel class represents a user in the application.
+/// It contains user information such as ID, email, and session details.
 class UserModel {
   final String? id;
   final String? email;

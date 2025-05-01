@@ -4,6 +4,9 @@ import 'package:fitclick/controllers/camera_controller.dart';
 import 'package:google_mlkit_commons/google_mlkit_commons.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// ScoreCounterView is the view that is displayed when the user does his repetitions (exercises).
+/// It shows the score, the exercise name, and a button to save the score.
+/// It also has a camera view that can be toggled on and off.
 class ScoreCounterView extends StatefulWidget {
   final String title;
   final int score;
@@ -28,6 +31,7 @@ class ScoreCounterView extends StatefulWidget {
   _ScoreCounterViewState createState() => _ScoreCounterViewState();
 }
 
+/// The state class for [ScoreCounterView].
 class _ScoreCounterViewState extends State<ScoreCounterView> {
   bool _cameraVisible = false;
 

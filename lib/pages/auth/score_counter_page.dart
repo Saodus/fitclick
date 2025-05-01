@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:google_mlkit_commons/google_mlkit_commons.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+/// ScoreCounterPage is a StatefulWidget that initializes the camera and
+/// processes images using the provided processImage function.
+/// It also can save the results using the provided save function.
 class ScoreCounterPage extends StatefulWidget {
   final String title;
   final int score;
@@ -23,6 +26,7 @@ class ScoreCounterPage extends StatefulWidget {
   State<ScoreCounterPage> createState() => _ScoreCounterPageState();
 }
 
+/// The state class for [ScoreCounterPage].
 class _ScoreCounterPageState extends State<ScoreCounterPage> {
   List<CameraDescription> cameras = [];
   bool _isLoading = true;

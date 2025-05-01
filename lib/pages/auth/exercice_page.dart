@@ -8,6 +8,11 @@ import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
+/// This page is used to display the exercise session and handle the logic for counting reps.
+/// It uses the ExerciseController to process images and count reps.
+/// The page is initialized with the number of sets, reps, and steps for the exercise.
+/// It also plays sounds at different rep counts to provide the user a way to keep track of their progress.
+/// The page saves the results to the database when the user completes all sets.
 class ExercicePage extends StatefulWidget {
   final int sets;
   final int reps;
@@ -20,6 +25,7 @@ class ExercicePage extends StatefulWidget {
   State<ExercicePage> createState() => _ExercicePageState();
 }
 
+/// The state class for [ExercicePage].
 class _ExercicePageState extends State<ExercicePage> {
   late final ExerciseController _controller;
   late final AudioPlayer _audioPlayer;

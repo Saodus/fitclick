@@ -1,3 +1,6 @@
+/// The WorkoutModel class, which represents a workout entry
+/// with its properties such as id, userId, workoutTypeId, numberOfReps,
+/// and createdAt timestamp.
 class WorkoutModel {
   final int? id;
   final String userId;

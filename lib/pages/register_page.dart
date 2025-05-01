@@ -5,6 +5,9 @@ import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:fitclick/main.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// RegistrationPage is a widget that displays the registration form and handles user registration.
+/// It uses the AuthController to manage authentication state and perform registration actions.
+/// It also provides feedback to the user upon successful registration or errors.
 class RegistrationPage extends StatelessWidget {
   const RegistrationPage({super.key});
 

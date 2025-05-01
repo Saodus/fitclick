@@ -3,6 +3,7 @@ import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
 import 'package:fitclick/models/user_model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// HomeView is the view that contains the main navigation bar and the screens for the app.
 class HomeView extends StatelessWidget {
   final UserModel? currentUser;
   final PersistentTabController controller;

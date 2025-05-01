@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// LoginView is the view that contains the login form.
 class LoginView extends StatelessWidget {
   final TextEditingController emailController;
   final TextEditingController passwordController;

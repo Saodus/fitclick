@@ -5,6 +5,8 @@ import 'package:fitclick/models/user_model.dart';
 import 'package:fitclick/main.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// UserPage is a widget that displays the user's profile information and allows
+/// the user to update their email and password. It also provides a sign-out button.
 class UserPage extends StatefulWidget {
   const UserPage({super.key});
 
@@ -12,6 +14,7 @@ class UserPage extends StatefulWidget {
   State<UserPage> createState() => _UserPageState();
 }
 
+/// The state class for [UserPage].
 class _UserPageState extends State<UserPage> {
   late final AuthController _authController;
   UserModel? _user;

@@ -9,6 +9,10 @@ import 'package:fitclick/pages/auth/user_page.dart';
 import 'package:fitclick/main.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// This is the main page of the app that contains the bottom navigation bar and the main content.
+/// It uses the [PersistentTabController] to manage the state of the bottom navigation bar.
+/// The page is responsible for loading the user data and displaying the appropriate view based on the authentication status.
+/// It also handles the sign-out process and navigation to the login page if the user is not authenticated.
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -16,6 +20,7 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
+/// The state class for [HomePage].
 class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   final PersistentTabController _controller = PersistentTabController(initialIndex: 0);
   final AuthController _authController = AuthController(supabase: supabase);

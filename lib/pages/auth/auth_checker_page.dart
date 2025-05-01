@@ -5,6 +5,9 @@ import 'package:fitclick/controllers/auth_controller.dart';
 import 'package:fitclick/main.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+/// AuthCheckerPage is a widget that checks the authentication status of the user
+/// and displays the appropriate view based on whether the user is authenticated or not.
+/// It uses the AuthController to manage authentication state and listen for changes.
 class AuthCheckerPage extends StatefulWidget {
   const AuthCheckerPage({super.key});
 
@@ -12,6 +15,7 @@ class AuthCheckerPage extends StatefulWidget {
   State<AuthCheckerPage> createState() => _AuthCheckerPageState();
 }
 
+/// The state class for [AuthCheckerPage].
 class _AuthCheckerPageState extends State<AuthCheckerPage> {
   final AuthController _authController = AuthController(supabase: supabase);
   bool _isLoading = true;

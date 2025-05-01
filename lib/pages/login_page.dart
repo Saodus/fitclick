@@ -5,6 +5,9 @@ import 'package:fitclick/main.dart';
 import 'package:fitclick/pages/register_page.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// LoginPage is a widget that displays the login form and handles user authentication.
+/// It uses the AuthController to manage authentication state and perform login actions.
+/// It also provides feedback to the user upon successful login or errors.
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
 

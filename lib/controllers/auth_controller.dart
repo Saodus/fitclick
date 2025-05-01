@@ -1,6 +1,9 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:fitclick/models/user_model.dart';
 
+/// This class handles authentication-related operations using Supabase.
+/// It provides methods for signing up, signing in, signing out,
+/// checking authentication status, and updating user information.
 class AuthController {
   final SupabaseClient supabase;
 

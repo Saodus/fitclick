@@ -6,6 +6,10 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// FitClick is a fitness application that allows users to track their workouts and progress by providing a
+/// way to automatically count reps using AI (Google ML Kit) and statistics based on their workout history.
+/// It provides a user-friendly interface and integrates with Supabase for authentication and data storage.
+/// The main function initializes the Supabase client and runs the application.
 Future<void> main() async {
     await dotenv.load(fileName: ".env");
     await Supabase.initialize(
@@ -17,6 +21,7 @@ Future<void> main() async {
 
 final supabase = Supabase.instance.client;
 
+/// The main application widget
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 

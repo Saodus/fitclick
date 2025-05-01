@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:google_mlkit_commons/google_mlkit_commons.dart';
 import 'dart:io';
 
+
+/// A widget that uses the camera to capture images and process them using ML Kit.
+/// It initializes the camera, starts the image stream, and converts the camera images
+/// to InputImage format required by ML Kit.
 class CameraControllerWidget extends StatefulWidget {
   final CameraDescription camera;
   final Function(InputImage) onImage;
@@ -14,6 +18,7 @@ class CameraControllerWidget extends StatefulWidget {
   _CameraControllerState createState() => _CameraControllerState();
 }
 
+/// The state class for [CameraControllerWidget].
 class _CameraControllerState extends State<CameraControllerWidget> {
   late CameraController _controller;
   late Future<void> _initializeControllerFuture;

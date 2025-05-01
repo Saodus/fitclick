@@ -2,6 +2,10 @@ import 'package:fitclick/views/workout_settings_view.dart';
 import 'package:fitclick/pages/auth/exercice_page.dart';
 import 'package:flutter/material.dart';
 
+/// WorkoutSettingsPage is a widget that allows the user to set up their workout session.
+/// It takes an exercise type as a parameter and provides options to start the session
+/// with specified sets, reps, and steps.
+/// The page uses the WorkoutSettingsView to display the settings and handle user input.
 class WorkoutSettingsPage extends StatelessWidget {
   final String exercice;
 

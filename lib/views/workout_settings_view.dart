@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// WorkoutSettingsView is the view that contains the settings for the workout.
+/// It allows the user to set the number of sets, reps, and steps for the workout.
+/// It also provides a button to start the workout with the specified settings.
 class WorkoutSettingsView extends StatefulWidget {
   final String exercice;
   final Function(int sets, int reps, int steps) onStart;
@@ -15,6 +18,8 @@ class WorkoutSettingsView extends StatefulWidget {
   @override
   State<WorkoutSettingsView> createState() => _WorkoutSettingsViewState();
 }
+
+/// The state class for [WorkoutSettingsView].
 class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
   int sets = 3;
   int reps = 10;
@@ -38,6 +43,7 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
     setState(() {
       setValue(value.toInt());
     });
+    // Play a haptic feedback when the slider is changed
     HapticFeedback.mediumImpact();
   }
 
@@ -92,6 +98,7 @@ class _WorkoutSettingsViewState extends State<WorkoutSettingsView> {
                 value: stepsIndex.toDouble(),
                 min: 0,
                 max: (validSteps.length - 1).toDouble(),
+                // The divisions are the number of valid steps - 1, or null if there is only one step
                 divisions: validSteps.length > 1 ? validSteps.length - 1 : null,
                 label: '${validSteps[stepsIndex]}',
                 onChanged: (value) =>

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fitclick/pages/login_page.dart';
 import 'package:fitclick/pages/auth/home_page.dart';
 
+/// AuthCheckerView is the view that displays the authentication status of the user.
 class AuthCheckerView extends StatelessWidget {
   final bool isLoading;
   final bool isAuthenticated;

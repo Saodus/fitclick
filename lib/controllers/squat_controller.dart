@@ -2,6 +2,9 @@ import 'dart:math';
 import 'package:fitclick/controllers/exercice_controller.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 
+/// This class implements the ExerciseController interface for the Squat exercise.
+/// It uses the Google ML Kit Pose Detection to analyze the user's pose
+/// and count the number of repetitions.
 class SquatController implements ExerciseController {
   @override
   int count = 0;

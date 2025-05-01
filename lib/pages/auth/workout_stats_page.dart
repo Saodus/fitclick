@@ -2,6 +2,9 @@ import 'package:fitclick/main.dart';
 import 'package:fitclick/views/workout_stats_view.dart';
 import 'package:flutter/material.dart';
 
+/// WorkoutStatsPage is a widget that displays the workout statistics for a specific exercise (using the [WorkoutStatsView]).
+/// It fetches the workout data from the Supabase database and displays it in a list.
+/// The page also provides a delete option for each workout entry.
 class WorkoutStatsPage extends StatefulWidget {
   final String exercice;
 
@@ -11,6 +14,7 @@ class WorkoutStatsPage extends StatefulWidget {
   State<WorkoutStatsPage> createState() => _WorkoutStatsPageState();
 }
 
+/// The state class for [WorkoutStatsPage].
 class _WorkoutStatsPageState extends State<WorkoutStatsPage> {
   List<dynamic> workoutStats = [];
   @override

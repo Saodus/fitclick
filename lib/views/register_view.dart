@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// RegisterView is the view that contains the registration form.
 class RegisterView extends StatelessWidget {
   final TextEditingController emailController;
   final TextEditingController passwordController;

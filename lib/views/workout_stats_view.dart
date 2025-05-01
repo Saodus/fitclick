@@ -3,6 +3,11 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+/// WorkoutStatsView is the view that displays the statistics of a workout session.
+/// It shows a line chart of the number of repetitions over the last 7 days
+/// and a list of all workout sessions with their details.
+/// It also provides a button to delete a workout session.
+/// The chart and the list are updated dynamically based on the data provided.
 class WorkoutStatsView extends StatefulWidget {
   final String exercice;
   final List<dynamic> sessions;
@@ -19,9 +24,11 @@ class WorkoutStatsView extends StatefulWidget {
   State<WorkoutStatsView> createState() => _WorkoutStatsViewState();
 }
 
+/// The state class for [WorkoutStatsView].
 class _WorkoutStatsViewState extends State<WorkoutStatsView> {
   Map<String, int> _groupedByDay = {};
 
+  // This method groups the sessions by date and sums the number of repetitions for each date.
   void _groupSessionsByDate() {
     Map<String, int> result = {};
     final dateFormatter = DateFormat('yyyy-MM-dd');
@@ -38,6 +45,7 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
     });
   }
 
+  // This method generates the spots for the line chart based on the grouped sessions.
   List<FlSpot> get _spots {
     final now = DateTime.now();
     final sevenDaysAgo = now.subtract(Duration(days: 6));
@@ -57,6 +65,7 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
     });
   }
 
+  // This method generates the x-axis labels for the line chart based on the grouped sessions.
   List<String> get _xLabels {
     final now = DateTime.now();
     final sevenDaysAgo = now.subtract(Duration(days: 6));
@@ -81,6 +90,7 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
   Widget build(BuildContext context) {
     _groupSessionsByDate();
     final loc = AppLocalizations.of(context)!;
+    // Sort the sessions by startedAt date
     final sortedSessions =
         widget.sessions
             .where((s) => s['startedAt'] != null && s['endedAt'] != null)
@@ -180,6 +190,10 @@ class _WorkoutStatsViewState extends State<WorkoutStatsView> {
                       child: ListView.builder(
                         itemCount: sortedSessions.length,
                         itemBuilder: (context, index) {
+                          // The itemBuilder function is called for each item in the list
+                          // and returns a widget to display that item.
+                          // Here, we are creating a Card widget for each session
+                          // with the session details.
                           final session = sortedSessions[index];
                           final startedAt = DateTime.parse(
                             session['startedAt'],
